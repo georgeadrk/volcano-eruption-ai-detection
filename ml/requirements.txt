@@ -1,0 +1,13 @@
+# GunungAI - Phase 1 (ML) dependencies (Python 3.11), pinned for reproducibility
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.2
+pyarrow==26.0.1        # parquet cache for the features table
+lightgbm==4.7.0
+scikit-learn==1.9.1
+onnxmltools==1.16.0    # converts the LightGBM trees to ONNX
+skl2onnx==1.20.0       # converts the sklearn calibration wrapper around them
+onnx==1.23.2
+onnxruntime==1.32.0    # runs the exported model in Python for the parity check
+matplotlib==3.11.2
+tqdm==4.70.1

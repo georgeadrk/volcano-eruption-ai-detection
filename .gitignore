@@ -1,0 +1,9 @@
+# Kaggle INGV data is large and under competition rules: never commit it
+ml/data/
+ml/.venv/
+__pycache__/
+*.pyc
+node_modules/
+web/dist/
+web/tsconfig.tsbuildinfo
+.claude/settings.local.json

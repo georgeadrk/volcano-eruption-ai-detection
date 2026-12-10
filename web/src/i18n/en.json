@@ -1,0 +1,416 @@
+{
+  "nav": {
+    "home": "Home",
+    "simulator": "Simulator",
+    "modelLab": "Model Lab",
+    "system": "System",
+    "about": "About"
+  },
+  "common": {
+    "simulated": "simulated",
+    "real": "real",
+    "source": "source",
+    "loading": "Loading the model and scenario…",
+    "prototype": "Prototype. Decision support next to PVMBG's alert levels, not a replacement."
+  },
+  "home": {
+    "kicker": "Anak Krakatau, September 2026",
+    "title": "25 hours of eruption grounded western Indonesia's air traffic",
+    "stat1": "flights delayed or cancelled",
+    "stat2": "passengers stranded",
+    "stat3": "hours of continuous eruption",
+    "pitch": "GunungAI turns seismic signals into an eruption probability, then shows what it means for residents, coastal communities, airlines and the PVMBG duty officer.",
+    "start": "Start simulation",
+    "scenarios": "Three scenarios, three hazards",
+    "card": {
+      "krakatau-2026": "Weeks of unrest before the September eruption: warn airlines and close the sea zone.",
+      "krakatau-2018": "The 2018 flank collapse: seismic AI alone misses it, sea-level sensors trigger the siren.",
+      "merapi-2010": "The 2010 eruption: a widening evacuation zone (10, 15, then 20 km) that saved thousands."
+    }
+  },
+  "sim": {
+    "scenario": "Scenario",
+    "role": "View as",
+    "roles": {
+      "officer": "PVMBG officer",
+      "resident": "Resident",
+      "coastal": "Coastal",
+      "aviation": "Aviation"
+    },
+    "speed": "Speed",
+    "speeds": {
+      "day": "1 s = 1 day",
+      "hour": "1 s = 1 hour",
+      "tenmin": "1 s = 10 min"
+    },
+    "play": "Play",
+    "pause": "Pause",
+    "restart": "Restart",
+    "probability": "AI: chance an eruption is imminent",
+    "aiOn": "AI warning on",
+    "aiOff": "Below the alert line",
+    "officialLevel": "Official PVMBG level",
+    "exclusion": "Stay {{km}} km away",
+    "noZone": "No exclusion zone stated",
+    "why": "Why",
+    "whyHint": "Features that move the probability most when reset to normal",
+    "raises": "raises",
+    "lowers": "lowers",
+    "signals": "Live signals",
+    "trend24": "24 h",
+    "avg7": "7-day average",
+    "drum": "Seismograph",
+    "drumNote": "synthetic trace, amplitude follows RSAM",
+    "timeline": "Timeline",
+    "aiLane": "AI warning",
+    "officialLane": "Official level",
+    "alertFeed": "Alert feed",
+    "noAlerts": "No messages yet",
+    "continue": "Continue",
+    "daysUnrest": "{{days}} days into the replay",
+    "gapAhead": "AI warning {{days}} days before official Siaga",
+    "gapBehind": "Official Siaga came {{days}} days before the AI warning",
+    "gapLead": "AI warning {{days}} days before the eruption",
+    "gapMissed": "Seismic AI gave no sustained warning",
+    "leadCaveat": "Lead time comes from re-timing the recordings, an illustration, not a measurement.",
+    "wind": "Wind toward",
+    "parity": "Browser model matches Python (max diff {{diff}})",
+    "modelInput": "Model input: real INGV recordings (never seen in training), re-timed to this calendar",
+    "dataUsed": "Data used",
+    "seaLevel": "Sea level, near-volcano sensor",
+    "deformation": "Summit deformation",
+    "plume": "Ash plume height",
+    "raiseLevel": "Raise level",
+    "raiseLevelNote": "Stays a human decision: the AI only advises",
+    "airportsAffected": "Airports under the ash plume",
+    "noneAffected": "None",
+    "msgAiOn": "AI: probability above the alert line for 6+ hours. Review for a level change.",
+    "msgAiOff": "AI: probability back below the alert line.",
+    "siren": "Coastal siren",
+    "sirenOn": "Sounding",
+    "sirenOff": "Standby",
+    "noData": "No data for this view in this scenario",
+    "logged": "Logged: the officer reviewed the AI advice",
+    "inside": "inside",
+    "outside": "outside",
+    "airportNote": "Plume direction is simulated (wind slider)",
+    "onlyOfficer": "AI messages go to the PVMBG officer only; public alerts stay official.",
+    "thisHour": "this hour",
+    "loudest": "loudest sensor",
+    "typical": "typical sensor",
+    "normal": "normal"
+  },
+  "todo": {
+    "resident": {
+      "1": "Normal. Follow local news; know your nearest shelter.",
+      "2": "Waspada. Prepare a go-bag and keep your phone charged.",
+      "3": "Siaga. Be ready to leave. Elderly, children and the sick should move first.",
+      "4": "Awas. Leave the danger zone now and go to your shelter."
+    },
+    "coastalCalm": "Sea level normal. Know the way inland and uphill.",
+    "coastalSiren": "SIREN: tsunami wave detected. Move inland and uphill now. Do not wait to see the water.",
+    "aviationCalm": "No ash plume reported.",
+    "aviationAsh": "Ash plume up to {{m}} m. Avoid the plume; check NOTAMs before departure."
+  },
+  "lab": {
+    "title": "Model Lab",
+    "intro": "Every number on this page comes from the {{n}} hold-out recordings the model never saw during training. The model is the same file the Simulator runs.",
+    "scoreTitle": "How good is it?",
+    "prAuc": "PR-AUC",
+    "prAucNote": "1.0 is perfect; random guessing scores {{chance}}",
+    "rocAuc": "ROC-AUC",
+    "rocAucNote": "chance an imminent recording scores higher than a quiet one",
+    "brier": "Brier score",
+    "brierNote": "average squared error of the probability; lower is better",
+    "compareTitle": "Compared with the baseline",
+    "model": "Model",
+    "holdout": "Hold-out",
+    "cv": "5-fold cross-validation (mean ± sd)",
+    "rf": "Random Forest (baseline)",
+    "lgbm": "LightGBM",
+    "lgbmCal": "LightGBM + calibration (used)",
+    "thrTitle": "Choose the alert line",
+    "thrIntro": "A lower line catches more eruptions but raises more false alarms. Drag the slider or click the chart.",
+    "threshold": "Alert line",
+    "reset": "Back to the chosen {{v}}%",
+    "chosenBy": "Chosen line: the best F2 score, where missing an eruption counts twice as much as a false alarm.",
+    "caught": "Caught",
+    "missed": "Missed",
+    "falseAlarm": "False alarm",
+    "quiet": "Correctly quiet",
+    "actualImminent": "Actually imminent",
+    "actualQuiet": "Actually not imminent",
+    "predAlert": "AI alerts",
+    "predQuiet": "AI stays quiet",
+    "thrSummary": "At {{t}}%: catches {{tp}} of {{pos}} imminent recordings ({{recall}}%), and {{fp}} of {{neg}} quiet recordings raise a false alarm ({{far}}%). When it alerts, it is right {{precision}}% of the time.",
+    "recall": "Recall (eruptions caught)",
+    "farRate": "False-alarm rate",
+    "chartThr": "Recall and false-alarm rate at every alert line",
+    "relTitle": "When it says 70%, is it right about 70% of the time?",
+    "relNote": "Each dot is a group of hold-out recordings with similar predictions. Dots on the diagonal mean honest probabilities.",
+    "predicted": "Predicted probability",
+    "observed": "Share actually imminent",
+    "perfect": "perfectly calibrated",
+    "recordings": "recordings",
+    "decTitle": "Probability rises as the eruption gets closer",
+    "decNote": "Hold-out recordings sorted into ten equal groups by time to eruption.",
+    "farFrom": "far from eruption",
+    "closeTo": "close to eruption",
+    "meanProb": "average probability",
+    "alerted": "alerted",
+    "impTitle": "Which signals matter most",
+    "impNote": "How much PR-AUC drops when one feature is shuffled (permutation importance, hold-out set).",
+    "impReading": "The strongest signal is RSAM on the loudest sensor: tremor energy in the 2–5 Hz band, the classic eruption-forecasting signal. In recordings close to an eruption it is about 1.6× higher than usual. Next come DSAR and the zero-crossing rate. The zero-crossing rate is about 10% lower near eruptions, meaning the signal shifts toward lower frequencies. DSAR's typical value barely changes; the model uses it together with the other signals, so on its own it can push the probability either way. The loudest station matters more than the typical one. These are the same kinds of features used in the PVMBG/ITB Random Forest study.",
+    "whatIfTitle": "What if…",
+    "whatIfIntro": "Move three signals and the real model answers instantly, in your browser. Each slider scales that signal on every sensor.",
+    "presetNormal": "Normal day",
+    "presetBefore": "6 h before the 2026 eruption",
+    "ratio": "× normal",
+    "trainTitle": "How we trained it",
+    "steps": {
+      "1": "Data: 4,431 ten-minute recordings from 10 seismic sensors on Italian volcanoes (INGV, via Kaggle), each labelled with its time to the next eruption.",
+      "2": "Features: for every sensor, 9 numbers that describe the signal (RSAM, MF, HF, DSAR, spread, spikiness, peak, zero-crossing rate, spectral centroid). Median and maximum across sensors give 18 inputs.",
+      "3": "Label: the 20% of recordings closest to an eruption are \"imminent\", the rest are not.",
+      "4": "Split: 80% to train, 20% (887 recordings) locked away for the final test, plus 5-fold cross-validation on the training part.",
+      "5": "Model: LightGBM, 500 small decision trees with class weights so the rare imminent class counts fully. A Random Forest is the baseline to beat.",
+      "6": "Calibration: isotonic calibration, so a probability of 70% means roughly 70%.",
+      "7": "Alert line: picked on the cross-validation predictions, never on the test set.",
+      "8": "Export: the model is saved as ONNX and runs in your browser; it matches Python to within 0.0001."
+    },
+    "limitsTitle": "Honest limits",
+    "limits": {
+      "1": "Recordings carry no eruption ID, so recordings from the same eruption can sit in both training and test sets. Scores may be optimistic.",
+      "2": "All data comes from one Italian (INGV) network; there is no Indonesian data. A real deployment would retrain on PVMBG station data.",
+      "3": "Each recording is scored on its own, with no memory of earlier hours. The Simulator smooths over 12 hours.",
+      "4": "The share of dead sensors is not an input: it predicted the label only because station outages depended on the recording period.",
+      "5": "Kaggle normalised each recording separately, so amplitude features show the shape of the signal, not its true loudness.",
+      "6": "Kaggle does not state the unit of time to eruption, so the \"imminent\" window cannot be given in hours with certainty."
+    }
+  },
+  "sys": {
+    "title": "System",
+    "intro": "How GunungAI would connect to the field: sensors send readings through a resilient gateway to one forecasting model, and a PVMBG officer confirms every warning. The one exception is the tsunami path, which sounds the coastal sirens automatically. The prototype simulates this chain; no hardware is built.",
+    "archTitle": "Architecture: sensors to warnings",
+    "archHint": "Click any box for details.",
+    "cols": {
+      "sensors": "Field sensors",
+      "edge": "Edge node",
+      "gateway": "Gateway",
+      "model": "Forecasting",
+      "officer": "Decision",
+      "public": "Warnings"
+    },
+    "tags": {
+      "real": "real data",
+      "sim": "simulated",
+      "partly": "partly real",
+      "proposed": "proposed design",
+      "human": "human decision"
+    },
+    "fastPath": "Tsunami fast path",
+    "fastPathText": "Sea-level gauge → gateway → coastal sirens, automatically within seconds. The officer and BMKG are informed right after. A volcanic tsunami can reach the coast in minutes, so there is no time for a human step.",
+    "nodes": {
+      "seismo": {
+        "title": "Seismometers",
+        "short": "10 per volcano, 100 samples/s",
+        "detail": "Measure ground vibration. In this prototype the readings are real INGV recordings, and RSAM, DSAR and the other features are computed from them."
+      },
+      "deform": {
+        "title": "GNSS & tiltmeters",
+        "short": "ground swelling",
+        "detail": "Show the volcano inflating as magma rises. The Merapi scenario uses the real 2010 values; deformation is not a model input yet."
+      },
+      "camera": {
+        "title": "Ash camera & weather",
+        "short": "plume height, wind",
+        "detail": "Plume height and wind direction drive the ash map for airlines. Simulated in the prototype."
+      },
+      "sealevel": {
+        "title": "Sea-level gauges",
+        "short": "tsunami watch",
+        "detail": "Like BRIN's IDSL gauges near Anak Krakatau. A sudden rise triggers the sirens directly. Simulated in the prototype."
+      },
+      "edge": {
+        "title": "Solar edge node",
+        "short": "computes features every 10 min",
+        "detail": "Each station turns its raw signal into the 18 features on site, so only a few numbers travel over the radio. It buffers data if the link drops and reports its own health: solar output, battery, signal quality."
+      },
+      "gateway": {
+        "title": "Resilient gateway",
+        "short": "4G + radio, satellite backup",
+        "detail": "Collects data from the island and coastal nodes. If one link fails, data moves to the next; a second gateway across the strait takes over if the first is lost."
+      },
+      "model": {
+        "title": "GunungAI model",
+        "short": "eruption probability per window",
+        "detail": "The calibrated LightGBM model. Here it runs in your browser on real recordings; in a deployment it would run on a PVMBG server."
+      },
+      "health": {
+        "title": "Sensor health monitor",
+        "short": "flags failing nodes",
+        "detail": "Watches every node's self-report. A failing node turns amber or red with a reason instead of going silent. Try the demo below."
+      },
+      "officer": {
+        "title": "PVMBG duty officer",
+        "short": "confirms or rejects",
+        "detail": "Sees the probability, the explanation and sensor health, then decides the alert level. The AI only advises."
+      },
+      "residents": {
+        "title": "Residents",
+        "short": "MAGMA app, SMS, radio",
+        "detail": "Receive official messages only, in plain language: the level, the danger zone and what to do. See the Resident view in the Simulator."
+      },
+      "aviation": {
+        "title": "Airlines",
+        "short": "AirNav, ash notices",
+        "detail": "Receive ash-plume warnings and the airports under the plume. See the Aviation view in the Simulator."
+      },
+      "coast": {
+        "title": "Coast & boats",
+        "short": "BMKG, ports",
+        "detail": "Receive sea-zone closures and tsunami warnings. See the Coastal view in the Simulator."
+      },
+      "sirens": {
+        "title": "Coastal sirens",
+        "short": "automatic",
+        "detail": "A volcanic tsunami can reach the coast within minutes, so a sea-level spike sounds the sirens directly, then informs the officer and BMKG."
+      }
+    },
+    "healthTitle": "Sensor-health demo: ash on a solar panel",
+    "healthIntro": "In September 2026, ash covered the solar panel of BRIN's sea-level sensor near Anak Krakatau and disrupted it. Here is how a self-reporting network would handle it. Everything in this demo is simulated; node positions are illustrative.",
+    "play": "Play demo",
+    "pause": "Pause",
+    "reset": "Reset",
+    "hoursAfter": "{{h}} h after the ash fall",
+    "solar": "Solar output (vs expected)",
+    "battery": "Battery",
+    "status": {
+      "ok": "Working",
+      "battery": "On battery",
+      "backup": "Backup, now primary",
+      "low": "Low power",
+      "offline": "Going offline"
+    },
+    "log": {
+      "ash": "Ash fall reaches the islands.",
+      "battery": "SL-A: solar output down to {{v}}%. Running on battery. Cause reported: panel covered.",
+      "promote": "Gateway: SL-B (Pulau Sebesi) promoted to primary tsunami watch. SL-A keeps sending at a lower rate.",
+      "low": "SL-A: battery at 20%. Health monitor alerts the officer: field crew needed to clean the panel.",
+      "standby": "Standby: all nodes working."
+    },
+    "legend": {
+      "seismic": "Seismometer",
+      "sealevel": "Sea-level gauge",
+      "gateway": "Gateway",
+      "siren": "Siren",
+      "post": "Observation post"
+    },
+    "lesson": "The difference: the gauge fails loudly, with a reason and a backup already in place, instead of going silent."
+  },
+  "about": {
+    "title": "About GunungAI",
+    "intro": "GunungAI is a student prototype for the Intelligent Automation course (climate action theme). It shows what an AI + IoT early-warning layer next to PVMBG's alert levels could look like. It is a demonstration, not a warning service: for real information, follow PVMBG, MAGMA Indonesia and BMKG.",
+    "realTitle": "What is real and what is simulated",
+    "realNote": "Every screen labels simulated parts. This table lists them all in one place.",
+    "colItem": "Item",
+    "colStatus": "Status",
+    "colNote": "Note",
+    "status": {
+      "real": "real",
+      "retimed": "real, re-timed",
+      "sim": "simulated",
+      "illus": "illustrative"
+    },
+    "rows": {
+      "model": [
+        "The AI model and all Model Lab numbers",
+        "Trained by us on the Kaggle INGV dataset; scored on 887 recordings it never saw."
+      ],
+      "seismic": [
+        "Seismic signals in the Simulator",
+        "Real INGV recordings from Italy, placed on the Indonesian calendar by their time to eruption."
+      ],
+      "events": [
+        "Dates, alert levels, exclusion radii",
+        "From news and agency reports; each event links its source."
+      ],
+      "leadtime": [
+        "How many days the AI warns ahead",
+        "Follows from the re-timing, so it illustrates the idea; it is not a measured lead time."
+      ],
+      "deformation": [
+        "Merapi summit deformation",
+        "10.5 cm and 42 cm are real; values in between are interpolated."
+      ],
+      "plume": [
+        "Ash plume height, Krakatau 2026",
+        "100 m on 8 July is real; about 2 km during the September eruption is simulated."
+      ],
+      "wind": [
+        "Wind direction and ash drift",
+        "Set by the slider; the plume shape is a simple model."
+      ],
+      "sealevel": [
+        "Sea level and siren, Krakatau 2018",
+        "Simulated. The collapse, BMKG detection and wave arrival times are real."
+      ],
+      "health": [
+        "Sensor network and sensor-health demo",
+        "Simulated; node positions are illustrative. Inspired by the real September 2026 sensor failure."
+      ],
+      "drum": [
+        "Scrolling seismograph",
+        "A synthetic trace whose size follows the real RSAM."
+      ]
+    },
+    "limitsTitle": "Limitations",
+    "limits": {
+      "1": "The model learned from one Italian volcano network. Indonesian volcanoes behave differently, so a real system must be retrained on PVMBG station data and tested live for months before anyone relies on it.",
+      "2": "Kaggle does not state the unit of time to eruption, so we cannot say the warning window in hours with certainty.",
+      "3": "Recordings from the same eruption may appear in both training and test data, so the scores may be optimistic.",
+      "4": "Seismic data alone cannot foresee a sudden flank collapse like 2018. That is why the design adds sea-level sensors.",
+      "5": "The output is a probability, not a yes/no. Catching more eruptions always means more false alarms.",
+      "6": "Two 2026 details are less certain: the clock time of the 3 July level raise is unknown, and the 21 September lowering comes from a search summary we could not open directly. Sources also differ on the 2018 collapse time (21:03 or 21:38)."
+    },
+    "futureTitle": "If this were built for real",
+    "future": "A real deployment would train on PVMBG station data and MAGMA Indonesia reports, run the model on a PVMBG server, and connect to BMKG's tsunami network and AirNav's ash notices. The alert level would stay a human decision.",
+    "sourcesTitle": "Sources",
+    "groups": {
+      "data": "Data and model",
+      "k2026": "Anak Krakatau 2026",
+      "k2018": "Anak Krakatau 2018",
+      "merapi": "Merapi 2010",
+      "research": "Research and context",
+      "software": "Software and maps"
+    },
+    "teamTitle": "Team",
+    "teamEmpty": "Team names to be added.",
+    "course": "Intelligent Automation · climate action theme"
+  },
+  "tour": {
+    "start": "Guided tour",
+    "startLong": "Watch the 90-second tour",
+    "step": "Step {{n}} of {{total}}",
+    "prev": "Back",
+    "next": "Next",
+    "pause": "Pause",
+    "resume": "Resume",
+    "exit": "Exit tour",
+    "restart": "Restart",
+    "finished": "Tour finished",
+    "keys": "Space: pause · ←/→: back/next · Esc: exit",
+    "steps": {
+      "home": "September 2026: a 25-hour eruption of Anak Krakatau grounded western Indonesia's flights. GunungAI turns seismic signals into an eruption probability and shows what it means for each group at risk.",
+      "june": "June 2026, Krakatau scenario. Every hour, the AI model scores a real seismic recording, right here in the browser. The probability is low and below the 20% alert line. The official level is Waspada.",
+      "siaga": "3 July: PVMBG raises the level to Siaga with a 5 km exclusion zone. The seismic AI is still quiet: the officials saw signs this model did not. The AI is a second opinion, not a replacement.",
+      "warning": "19 August: the 12-hour average crosses the alert line and stays there, 17 days before the eruption. The duty officer gets an AI advisory; the public still receives only official messages.",
+      "eruption": "4 September, 23:07: continuous eruption begins. The replay pauses on every key event with its source.",
+      "ash": "Aviation view. The ash plume (simulated, with a wind slider) drifts toward Jakarta and Soekarno-Hatta is flagged inside it. In reality 1,558 flights were delayed or cancelled.",
+      "collapse": "22 December 2018: the flank collapse. The seismic AI stays at a few percent; it cannot see this coming. A sea-level sensor next to the volcano sounds the coastal siren within minutes.",
+      "merapi": "Merapi 2010, Resident view. The AI warning came about 5 days before the official Siaga (an illustration, because the recordings are re-timed). The evacuation zone widened from 10 to 15 to 20 km.",
+      "lab": "Model Lab. Tested on 887 recordings it never saw, the model catches 172 of 178 imminent ones at the 20% line, with an 11% false-alarm rate. Move the line to see the trade-off.",
+      "system": "System. Field sensors send data through a resilient gateway to the model, and a PVMBG officer confirms every warning. Only the tsunami path sounds the sirens automatically.",
+      "end": "GunungAI: decision support next to PVMBG's alert levels, not a replacement. Thank you!"
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "model_file": "model.onnx",
+  "input_name": "features",
+  "input_dtype": "float32",
+  "output_name": "probabilities",
+  "output_note": "probabilities[:, 1] = calibrated probability the segment is in the imminent window",
+  "threshold": 0.2028985507246377,
+  "imminent_definition": "closest 20% of training segments by time_to_eruption (<= 8,967,429 raw units)",
+  "sampling_rate_hz": 100.0,
+  "normal_stats_note": "median/p5/p95 are taken from not-imminent training segments; missing inputs are filled with the median",
+  "features": [
+    {
+      "index": 0,
+      "name": "rsam_med",
+      "description": "Mean absolute amplitude, 2-5 Hz band (median across sensors)",
+      "unit": "normalized counts",
+      "median": 114.25914483438683,
+      "p5": 57.46107347448482,
+      "p95": 256.002792115302
+    },
+    {
+      "index": 1,
+      "name": "rsam_max",
+      "description": "Mean absolute amplitude, 2-5 Hz band (max across sensors)",
+      "unit": "normalized counts",
+      "median": 322.0870155611855,
+      "p5": 179.725251560936,
+      "p95": 944.7196213397436
+    },
+    {
+      "index": 2,
+      "name": "mf_med",
+      "description": "Mean absolute amplitude, 4-8 Hz band (median across sensors)",
+      "unit": "normalized counts",
+      "median": 75.10298010460077,
+      "p5": 37.77400057056593,
+      "p95": 143.05739853070477
+    },
+    {
+      "index": 3,
+      "name": "mf_max",
+      "description": "Mean absolute amplitude, 4-8 Hz band (max across sensors)",
+      "unit": "normalized counts",
+      "median": 255.5342965843969,
+      "p5": 134.8406283380709,
+      "p95": 710.9070248150489
+    },
+    {
+      "index": 4,
+      "name": "hf_med",
+      "description": "Mean absolute amplitude, 8-16 Hz band (median across sensors)",
+      "unit": "normalized counts",
+      "median": 30.80998066562467,
+      "p5": 13.980121718486382,
+      "p95": 68.39278435173287
+    },
+    {
+      "index": 5,
+      "name": "hf_max",
+      "description": "Mean absolute amplitude, 8-16 Hz band (max across sensors)",
+      "unit": "normalized counts",
+      "median": 135.60726126221726,
+      "p5": 41.14088424635183,
+      "p95": 314.7943153966994
+    },
+    {
+      "index": 6,
+      "name": "dsar_med",
+      "description": "MF / HF amplitude ratio (median across sensors)",
+      "unit": "ratio",
+      "median": 2.4599768595522358,
+      "p5": 1.6426868885081518,
+      "p95": 4.0686180437138475
+    },
+    {
+      "index": 7,
+      "name": "dsar_max",
+      "description": "MF / HF amplitude ratio (max across sensors)",
+      "unit": "ratio",
+      "median": 6.11678878528392,
+      "p5": 3.6017589895093933,
+      "p95": 8.654337784442108
+    },
+    {
+      "index": 8,
+      "name": "std_med",
+      "description": "Standard deviation of the raw signal (median across sensors)",
+      "unit": "normalized counts",
+      "median": 391.8670339299747,
+      "p5": 184.82320189961152,
+      "p95": 763.7042482630584
+    },
+    {
+      "index": 9,
+      "name": "std_max",
+      "description": "Standard deviation of the raw signal (max across sensors)",
+      "unit": "normalized counts",
+      "median": 821.2961120445485,
+      "p5": 452.8758679676121,
+      "p95": 1982.7686607497794
+    },
+    {
+      "index": 10,
+      "name": "kurtosis_med",
+      "description": "Excess kurtosis (spikiness) of the raw signal (median across sensors)",
+      "unit": "unitless",
+      "median": 0.7562857114766159,
+      "p5": 0.11156287287983456,
+      "p95": 6.303301732218647
+    },
+    {
+      "index": 11,
+      "name": "kurtosis_max",
+      "description": "Excess kurtosis (spikiness) of the raw signal (max across sensors)",
+      "unit": "unitless",
+      "median": 9.620581575172109,
+      "p5": 0.7357098891262636,
+      "p95": 136.779322039185
+    },
+    {
+      "index": 12,
+      "name": "peak_med",
+      "description": "Largest absolute amplitude (median across sensors)",
+      "unit": "normalized counts",
+      "median": 2373.1534057765703,
+      "p5": 1228.3629056182397,
+      "p95": 4253.784955136556
+    },
+    {
+      "index": 13,
+      "name": "peak_max",
+      "description": "Largest absolute amplitude (max across sensors)",
+      "unit": "normalized counts",
+      "median": 7578.365893901769,
+      "p5": 3223.5680671988803,
+      "p95": 19555.098610023164
+    },
+    {
+      "index": 14,
+      "name": "zcr_med",
+      "description": "Zero-crossing rate (median across sensors)",
+      "unit": "crossings/s",
+      "median": 7.039049349177514,
+      "p5": 4.352510791486809,
+      "p95": 12.61278978683688
+    },
+    {
+      "index": 15,
+      "name": "zcr_max",
+      "description": "Zero-crossing rate (max across sensors)",
+      "unit": "crossings/s",
+      "median": 19.903001616639724,
+      "p5": 10.635489408509859,
+      "p95": 69.26701221646296
+    },
+    {
+      "index": 16,
+      "name": "centroid_med",
+      "description": "Spectral centroid (median across sensors)",
+      "unit": "Hz",
+      "median": 2.539518079737569,
+      "p5": 1.2205450210465818,
+      "p95": 5.10412568634146
+    },
+    {
+      "index": 17,
+      "name": "centroid_max",
+      "description": "Spectral centroid (max across sensors)",
+      "unit": "Hz",
+      "median": 7.0846897011164325,
+      "p5": 4.149684032371291,
+      "p95": 31.0524334360786
+    }
+  ]
+}

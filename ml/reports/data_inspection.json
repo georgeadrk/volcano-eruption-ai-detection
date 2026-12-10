@@ -1,0 +1,88 @@
+{
+  "source": "zip: predict-volcanic-eruptions-ingv-oe.zip",
+  "n_segments_in_train_csv": 4431,
+  "n_segments_inspected": 4431,
+  "sensors": [
+    "sensor_1",
+    "sensor_2",
+    "sensor_3",
+    "sensor_4",
+    "sensor_5",
+    "sensor_6",
+    "sensor_7",
+    "sensor_8",
+    "sensor_9",
+    "sensor_10"
+  ],
+  "n_sensors": 10,
+  "same_columns_in_every_file": true,
+  "dtypes": [
+    "float64"
+  ],
+  "rows_per_segment": {
+    "min": 60001,
+    "max": 60001,
+    "most_common": 60001
+  },
+  "value_range": {
+    "min": -32767.0,
+    "max": 32767.0,
+    "median_abs_p99": 1681.0
+  },
+  "missing": {
+    "share_of_all_samples_missing": 0.06370897617364994,
+    "share_of_segments_with_a_fully_missing_sensor": 0.38952832317761227,
+    "fully_missing_sensors_per_segment_histogram": {
+      "0": 2705,
+      "1": 974,
+      "2": 711,
+      "3": 41
+    },
+    "fully_missing_rate_per_sensor": {
+      "sensor_1": 0.005,
+      "sensor_2": 0.188,
+      "sensor_3": 0.098,
+      "sensor_4": 0.0,
+      "sensor_5": 0.134,
+      "sensor_6": 0.0,
+      "sensor_7": 0.009,
+      "sensor_8": 0.099,
+      "sensor_9": 0.028,
+      "sensor_10": 0.005
+    },
+    "partly_missing_rate_per_sensor": {
+      "sensor_1": 0.003,
+      "sensor_2": 0.023,
+      "sensor_3": 0.004,
+      "sensor_4": 0.0,
+      "sensor_5": 0.108,
+      "sensor_6": 0.014,
+      "sensor_7": 0.001,
+      "sensor_8": 0.001,
+      "sensor_9": 0.284,
+      "sensor_10": 0.03
+    },
+    "flat_rate_per_sensor": {
+      "sensor_1": 0.0,
+      "sensor_2": 0.0,
+      "sensor_3": 0.0,
+      "sensor_4": 0.0,
+      "sensor_5": 0.0,
+      "sensor_6": 0.0,
+      "sensor_7": 0.0,
+      "sensor_8": 0.0,
+      "sensor_9": 0.0,
+      "sensor_10": 0.0
+    }
+  },
+  "time_to_eruption_quantiles": {
+    "p0": 6250.0,
+    "p5": 2125888.0,
+    "p20": 8967429.0,
+    "p50": 22465586.0,
+    "p80": 36755640.0,
+    "p95": 44118828.5,
+    "p100": 49046087.0
+  },
+  "implied_sampling_rate_hz_if_segment_is_10_min": 100.0
+}

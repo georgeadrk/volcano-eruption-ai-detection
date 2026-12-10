@@ -1,0 +1,416 @@
+{
+  "nav": {
+    "home": "Beranda",
+    "simulator": "Simulator",
+    "modelLab": "Lab Model",
+    "system": "Sistem",
+    "about": "Tentang"
+  },
+  "common": {
+    "simulated": "simulasi",
+    "real": "nyata",
+    "source": "sumber",
+    "loading": "Memuat model dan skenario…",
+    "prototype": "Prototipe. Pendukung keputusan di samping level status PVMBG, bukan pengganti."
+  },
+  "home": {
+    "kicker": "Anak Krakatau, September 2026",
+    "title": "25 jam erupsi melumpuhkan lalu lintas udara Indonesia bagian barat",
+    "stat1": "penerbangan tertunda atau dibatalkan",
+    "stat2": "penumpang telantar",
+    "stat3": "jam erupsi terus-menerus",
+    "pitch": "GunungAI mengubah sinyal seismik menjadi peluang erupsi, lalu menunjukkan artinya bagi warga, masyarakat pesisir, maskapai, dan petugas jaga PVMBG.",
+    "start": "Mulai simulasi",
+    "scenarios": "Tiga skenario, tiga bahaya",
+    "card": {
+      "krakatau-2026": "Berminggu-minggu kegiatan meningkat sebelum erupsi September: peringatkan maskapai dan tutup zona laut.",
+      "krakatau-2018": "Longsoran lereng 2018: AI seismik saja tidak menangkapnya, sensor muka laut membunyikan sirene.",
+      "merapi-2010": "Erupsi 2010: zona evakuasi yang diperluas (10, 15, lalu 20 km) menyelamatkan ribuan jiwa."
+    }
+  },
+  "sim": {
+    "scenario": "Skenario",
+    "role": "Lihat sebagai",
+    "roles": {
+      "officer": "Petugas PVMBG",
+      "resident": "Warga",
+      "coastal": "Pesisir",
+      "aviation": "Penerbangan"
+    },
+    "speed": "Kecepatan",
+    "speeds": {
+      "day": "1 dtk = 1 hari",
+      "hour": "1 dtk = 1 jam",
+      "tenmin": "1 dtk = 10 mnt"
+    },
+    "play": "Putar",
+    "pause": "Jeda",
+    "restart": "Ulangi",
+    "probability": "AI: peluang erupsi segera terjadi",
+    "aiOn": "Peringatan AI aktif",
+    "aiOff": "Di bawah batas peringatan",
+    "officialLevel": "Level resmi PVMBG",
+    "exclusion": "Jauhi radius {{km}} km",
+    "noZone": "Radius bahaya tidak disebutkan",
+    "why": "Alasan",
+    "whyHint": "Fitur yang paling mengubah peluang jika dikembalikan ke normal",
+    "raises": "menaikkan",
+    "lowers": "menurunkan",
+    "signals": "Sinyal langsung",
+    "trend24": "24 jam",
+    "avg7": "rata-rata 7 hari",
+    "drum": "Seismograf",
+    "drumNote": "jejak sintetis, amplitudo mengikuti RSAM",
+    "timeline": "Linimasa",
+    "aiLane": "Peringatan AI",
+    "officialLane": "Level resmi",
+    "alertFeed": "Pesan peringatan",
+    "noAlerts": "Belum ada pesan",
+    "continue": "Lanjutkan",
+    "daysUnrest": "Hari ke-{{days}} replay",
+    "gapAhead": "Peringatan AI {{days}} hari sebelum Siaga resmi",
+    "gapBehind": "Siaga resmi {{days}} hari sebelum peringatan AI",
+    "gapLead": "Peringatan AI {{days}} hari sebelum erupsi",
+    "gapMissed": "AI seismik tidak memberi peringatan berkelanjutan",
+    "leadCaveat": "Waktu peringatan berasal dari penjadwalan ulang rekaman, ilustrasi, bukan pengukuran.",
+    "wind": "Angin ke arah",
+    "parity": "Model di browser sama dengan Python (selisih maks {{diff}})",
+    "modelInput": "Masukan model: rekaman nyata INGV (tidak dipakai saat pelatihan), dijadwalkan ulang ke kalender ini",
+    "dataUsed": "Data yang dipakai",
+    "seaLevel": "Muka laut, sensor dekat gunung",
+    "deformation": "Deformasi puncak",
+    "plume": "Tinggi kolom abu",
+    "raiseLevel": "Naikkan level",
+    "raiseLevelNote": "Tetap keputusan manusia: AI hanya memberi saran",
+    "airportsAffected": "Bandara di bawah sebaran abu",
+    "noneAffected": "Tidak ada",
+    "msgAiOn": "AI: peluang di atas batas peringatan selama 6+ jam. Tinjau perubahan level.",
+    "msgAiOff": "AI: peluang kembali di bawah batas peringatan.",
+    "siren": "Sirene pesisir",
+    "sirenOn": "Berbunyi",
+    "sirenOff": "Siaga",
+    "noData": "Tidak ada data untuk tampilan ini di skenario ini",
+    "logged": "Tercatat: petugas meninjau saran AI",
+    "inside": "di dalam",
+    "outside": "di luar",
+    "airportNote": "Arah sebaran abu adalah simulasi (slider angin)",
+    "onlyOfficer": "Pesan AI hanya untuk petugas PVMBG; peringatan publik tetap resmi.",
+    "thisHour": "jam ini",
+    "loudest": "sensor terkuat",
+    "typical": "sensor tipikal",
+    "normal": "normal"
+  },
+  "todo": {
+    "resident": {
+      "1": "Normal. Ikuti berita lokal; ketahui lokasi pengungsian terdekat.",
+      "2": "Waspada. Siapkan tas siaga dan pastikan ponsel terisi daya.",
+      "3": "Siaga. Bersiap mengungsi. Lansia, anak-anak, dan orang sakit berangkat lebih dulu.",
+      "4": "Awas. Tinggalkan zona bahaya sekarang dan menuju tempat pengungsian."
+    },
+    "coastalCalm": "Muka laut normal. Ketahui jalur ke darat dan tempat tinggi.",
+    "coastalSiren": "SIRENE: gelombang tsunami terdeteksi. Segera ke darat dan tempat tinggi. Jangan menunggu melihat air.",
+    "aviationCalm": "Tidak ada laporan kolom abu.",
+    "aviationAsh": "Kolom abu hingga {{m}} m. Hindari sebaran abu; periksa NOTAM sebelum berangkat."
+  },
+  "lab": {
+    "title": "Lab Model",
+    "intro": "Semua angka di halaman ini berasal dari {{n}} rekaman uji yang tidak pernah dilihat model saat pelatihan. Modelnya sama dengan yang dijalankan Simulator.",
+    "scoreTitle": "Seberapa bagus modelnya?",
+    "prAuc": "PR-AUC",
+    "prAucNote": "1,0 = sempurna; tebakan acak mendapat {{chance}}",
+    "rocAuc": "ROC-AUC",
+    "rocAucNote": "peluang rekaman menjelang erupsi mendapat skor lebih tinggi daripada rekaman tenang",
+    "brier": "Skor Brier",
+    "brierNote": "rata-rata kuadrat galat peluang; makin kecil makin baik",
+    "compareTitle": "Dibandingkan dengan baseline",
+    "model": "Model",
+    "holdout": "Data uji",
+    "cv": "Validasi silang 5-fold (rata-rata ± sd)",
+    "rf": "Random Forest (baseline)",
+    "lgbm": "LightGBM",
+    "lgbmCal": "LightGBM + kalibrasi (dipakai)",
+    "thrTitle": "Pilih batas peringatan",
+    "thrIntro": "Batas yang lebih rendah menangkap lebih banyak erupsi, tetapi lebih banyak alarm palsu. Geser slider atau klik grafik.",
+    "threshold": "Batas peringatan",
+    "reset": "Kembali ke batas pilihan {{v}}%",
+    "chosenBy": "Batas pilihan: skor F2 terbaik, di mana melewatkan erupsi dihitung dua kali lebih berat daripada alarm palsu.",
+    "caught": "Tertangkap",
+    "missed": "Terlewat",
+    "falseAlarm": "Alarm palsu",
+    "quiet": "Benar tenang",
+    "actualImminent": "Sebenarnya menjelang erupsi",
+    "actualQuiet": "Sebenarnya tidak",
+    "predAlert": "AI memberi peringatan",
+    "predQuiet": "AI diam",
+    "thrSummary": "Pada {{t}}%: menangkap {{tp}} dari {{pos}} rekaman menjelang erupsi ({{recall}}%), dan {{fp}} dari {{neg}} rekaman tenang memicu alarm palsu ({{far}}%). Saat memberi peringatan, AI benar {{precision}}% dari waktu.",
+    "recall": "Recall (erupsi tertangkap)",
+    "farRate": "Tingkat alarm palsu",
+    "chartThr": "Recall dan tingkat alarm palsu di setiap batas peringatan",
+    "relTitle": "Jika model bilang 70%, apakah benar sekitar 70%?",
+    "relNote": "Setiap titik adalah kelompok rekaman uji dengan prediksi serupa. Titik di garis diagonal berarti peluangnya jujur.",
+    "predicted": "Peluang prediksi",
+    "observed": "Porsi yang benar-benar menjelang erupsi",
+    "perfect": "kalibrasi sempurna",
+    "recordings": "rekaman",
+    "decTitle": "Peluang naik saat erupsi makin dekat",
+    "decNote": "Rekaman uji dibagi menjadi sepuluh kelompok sama besar menurut waktu menuju erupsi.",
+    "farFrom": "jauh dari erupsi",
+    "closeTo": "dekat erupsi",
+    "meanProb": "rata-rata peluang",
+    "alerted": "diberi peringatan",
+    "impTitle": "Sinyal mana yang paling penting",
+    "impNote": "Seberapa besar PR-AUC turun jika satu fitur diacak (permutation importance, data uji).",
+    "impReading": "Sinyal terkuat adalah RSAM pada sensor terkuat: energi tremor di pita 2–5 Hz, sinyal klasik untuk prakiraan erupsi. Pada rekaman menjelang erupsi nilainya sekitar 1,6× lebih tinggi dari biasanya. Berikutnya DSAR dan zero-crossing rate. Zero-crossing rate sekitar 10% lebih rendah menjelang erupsi, artinya sinyal bergeser ke frekuensi lebih rendah. Nilai tipikal DSAR hampir tidak berubah; model memakainya bersama sinyal lain, sehingga sendirian ia bisa mendorong peluang naik atau turun. Stasiun terkuat lebih penting daripada stasiun tipikal. Fitur-fitur ini sejenis dengan yang dipakai studi Random Forest PVMBG/ITB.",
+    "whatIfTitle": "Bagaimana jika…",
+    "whatIfIntro": "Geser tiga sinyal dan model asli langsung menjawab, di browser Anda. Setiap slider mengubah sinyal itu di semua sensor.",
+    "presetNormal": "Hari normal",
+    "presetBefore": "6 jam sebelum erupsi 2026",
+    "ratio": "× normal",
+    "trainTitle": "Cara kami melatihnya",
+    "steps": {
+      "1": "Data: 4.431 rekaman 10 menit dari 10 sensor seismik di gunung api Italia (INGV, lewat Kaggle), masing-masing berlabel waktu menuju erupsi berikutnya.",
+      "2": "Fitur: untuk setiap sensor, 9 angka yang menggambarkan sinyal (RSAM, MF, HF, DSAR, sebaran, kerapatan lonjakan, puncak, zero-crossing rate, spectral centroid). Median dan maksimum antarsensor menghasilkan 18 masukan.",
+      "3": "Label: 20% rekaman yang paling dekat dengan erupsi = \"menjelang erupsi\", sisanya tidak.",
+      "4": "Pembagian: 80% untuk pelatihan, 20% (887 rekaman) disimpan untuk uji akhir, ditambah validasi silang 5-fold pada bagian pelatihan.",
+      "5": "Model: LightGBM, 500 pohon keputusan kecil dengan bobot kelas agar kelas \"menjelang erupsi\" yang jarang tetap dihitung penuh. Random Forest menjadi baseline yang harus dikalahkan.",
+      "6": "Kalibrasi: kalibrasi isotonik, agar peluang 70% memang berarti sekitar 70%.",
+      "7": "Batas peringatan: dipilih dari prediksi validasi silang, tidak pernah dari data uji.",
+      "8": "Ekspor: model disimpan sebagai ONNX dan berjalan di browser Anda; hasilnya sama dengan Python hingga selisih 0,0001."
+    },
+    "limitsTitle": "Keterbatasan",
+    "limits": {
+      "1": "Rekaman tidak punya ID erupsi, sehingga rekaman dari erupsi yang sama bisa ada di data latih dan data uji. Skor mungkin terlalu optimis.",
+      "2": "Semua data berasal dari satu jaringan Italia (INGV); tidak ada data Indonesia. Penerapan nyata perlu dilatih ulang dengan data stasiun PVMBG.",
+      "3": "Setiap rekaman dinilai sendiri, tanpa ingatan jam sebelumnya. Simulator meratakannya selama 12 jam.",
+      "4": "Porsi sensor mati tidak dipakai sebagai masukan: ia hanya memprediksi label karena gangguan stasiun bergantung pada periode rekaman.",
+      "5": "Kaggle menormalkan setiap rekaman secara terpisah, sehingga fitur amplitudo menunjukkan bentuk sinyal, bukan kekerasan sebenarnya.",
+      "6": "Kaggle tidak menyebut satuan waktu menuju erupsi, sehingga jendela \"menjelang erupsi\" tidak bisa dinyatakan dalam jam dengan pasti."
+    }
+  },
+  "sys": {
+    "title": "Sistem",
+    "intro": "Bagaimana GunungAI terhubung ke lapangan: sensor mengirim data melalui gateway yang tangguh ke satu model prakiraan, dan petugas PVMBG mengonfirmasi setiap peringatan. Satu-satunya pengecualian adalah jalur tsunami, yang membunyikan sirene pesisir secara otomatis. Prototipe ini menyimulasikan rantai tersebut; tidak ada perangkat keras yang dibuat.",
+    "archTitle": "Arsitektur: dari sensor ke peringatan",
+    "archHint": "Klik kotak mana pun untuk detail.",
+    "cols": {
+      "sensors": "Sensor lapangan",
+      "edge": "Node tepi",
+      "gateway": "Gateway",
+      "model": "Prakiraan",
+      "officer": "Keputusan",
+      "public": "Peringatan"
+    },
+    "tags": {
+      "real": "data nyata",
+      "sim": "simulasi",
+      "partly": "sebagian nyata",
+      "proposed": "rancangan usulan",
+      "human": "keputusan manusia"
+    },
+    "fastPath": "Jalur cepat tsunami",
+    "fastPathText": "Sensor muka laut → gateway → sirene pesisir, otomatis dalam hitungan detik. Petugas dan BMKG langsung diberi tahu sesudahnya. Tsunami vulkanik bisa mencapai pantai dalam hitungan menit, jadi tidak ada waktu untuk langkah manusia.",
+    "nodes": {
+      "seismo": {
+        "title": "Seismometer",
+        "short": "10 per gunung, 100 sampel/dtk",
+        "detail": "Mengukur getaran tanah. Di prototipe ini datanya adalah rekaman nyata INGV, dan RSAM, DSAR serta fitur lain dihitung dari rekaman itu."
+      },
+      "deform": {
+        "title": "GNSS & tiltmeter",
+        "short": "penggembungan tanah",
+        "detail": "Menunjukkan gunung menggembung saat magma naik. Skenario Merapi memakai nilai nyata 2010; deformasi belum menjadi masukan model."
+      },
+      "camera": {
+        "title": "Kamera abu & cuaca",
+        "short": "tinggi kolom abu, angin",
+        "detail": "Tinggi kolom abu dan arah angin menggerakkan peta abu untuk maskapai. Disimulasikan di prototipe."
+      },
+      "sealevel": {
+        "title": "Sensor muka laut",
+        "short": "pemantau tsunami",
+        "detail": "Seperti sensor IDSL milik BRIN di dekat Anak Krakatau. Kenaikan mendadak langsung memicu sirene. Disimulasikan di prototipe."
+      },
+      "edge": {
+        "title": "Node tepi tenaga surya",
+        "short": "menghitung fitur tiap 10 menit",
+        "detail": "Setiap stasiun mengubah sinyal mentahnya menjadi 18 fitur di lokasi, sehingga hanya sedikit angka yang dikirim lewat radio. Data disimpan sementara jika koneksi putus, dan node melaporkan kesehatannya sendiri: daya surya, baterai, kualitas sinyal."
+      },
+      "gateway": {
+        "title": "Gateway tangguh",
+        "short": "4G + radio, cadangan satelit",
+        "detail": "Mengumpulkan data dari node di pulau dan pesisir. Jika satu jalur gagal, data pindah ke jalur berikutnya; gateway kedua di seberang selat mengambil alih jika yang pertama hilang."
+      },
+      "model": {
+        "title": "Model GunungAI",
+        "short": "peluang erupsi per jendela data",
+        "detail": "Model LightGBM yang sudah dikalibrasi. Di sini model berjalan di browser Anda dengan rekaman nyata; dalam penerapan nyata model berjalan di server PVMBG."
+      },
+      "health": {
+        "title": "Pemantau kesehatan sensor",
+        "short": "menandai node bermasalah",
+        "detail": "Memantau laporan mandiri setiap node. Node bermasalah berubah kuning atau merah beserta alasannya, bukan diam begitu saja. Coba demo di bawah."
+      },
+      "officer": {
+        "title": "Petugas jaga PVMBG",
+        "short": "mengonfirmasi atau menolak",
+        "detail": "Melihat peluang, penjelasan, dan kesehatan sensor, lalu memutuskan level status. AI hanya memberi saran."
+      },
+      "residents": {
+        "title": "Warga",
+        "short": "aplikasi MAGMA, SMS, radio",
+        "detail": "Hanya menerima pesan resmi dalam bahasa sederhana: level, zona bahaya, dan apa yang harus dilakukan. Lihat tampilan Warga di Simulator."
+      },
+      "aviation": {
+        "title": "Maskapai",
+        "short": "AirNav, peringatan abu",
+        "detail": "Menerima peringatan kolom abu dan bandara di bawah sebaran abu. Lihat tampilan Penerbangan di Simulator."
+      },
+      "coast": {
+        "title": "Pesisir & kapal",
+        "short": "BMKG, pelabuhan",
+        "detail": "Menerima penutupan zona laut dan peringatan tsunami. Lihat tampilan Pesisir di Simulator."
+      },
+      "sirens": {
+        "title": "Sirene pesisir",
+        "short": "otomatis",
+        "detail": "Tsunami vulkanik bisa mencapai pantai dalam hitungan menit, jadi lonjakan muka laut langsung membunyikan sirene, lalu memberi tahu petugas dan BMKG."
+      }
+    },
+    "healthTitle": "Demo kesehatan sensor: abu menutupi panel surya",
+    "healthIntro": "Pada September 2026, abu menutupi panel surya sensor muka laut BRIN di dekat Anak Krakatau dan mengganggu kerjanya. Beginilah jaringan yang melaporkan kondisinya sendiri akan menanganinya. Semua di demo ini adalah simulasi; posisi node bersifat ilustratif.",
+    "play": "Putar demo",
+    "pause": "Jeda",
+    "reset": "Ulangi",
+    "hoursAfter": "{{h}} jam setelah hujan abu",
+    "solar": "Daya surya (vs harapan)",
+    "battery": "Baterai",
+    "status": {
+      "ok": "Berfungsi",
+      "battery": "Pakai baterai",
+      "backup": "Cadangan, kini utama",
+      "low": "Daya rendah",
+      "offline": "Segera mati"
+    },
+    "log": {
+      "ash": "Hujan abu mencapai pulau-pulau.",
+      "battery": "SL-A: daya surya turun ke {{v}}%. Berjalan dengan baterai. Penyebab dilaporkan: panel tertutup.",
+      "promote": "Gateway: SL-B (Pulau Sebesi) dinaikkan menjadi pemantau tsunami utama. SL-A tetap mengirim dengan laju lebih rendah.",
+      "low": "SL-A: baterai 20%. Pemantau kesehatan memberi tahu petugas: tim lapangan perlu membersihkan panel.",
+      "standby": "Siaga: semua node berfungsi."
+    },
+    "legend": {
+      "seismic": "Seismometer",
+      "sealevel": "Sensor muka laut",
+      "gateway": "Gateway",
+      "siren": "Sirene",
+      "post": "Pos pengamatan"
+    },
+    "lesson": "Bedanya: sensor gagal secara terang-terangan, dengan alasan dan cadangan yang sudah siap, bukan diam begitu saja."
+  },
+  "about": {
+    "title": "Tentang GunungAI",
+    "intro": "GunungAI adalah prototipe mahasiswa untuk mata kuliah Intelligent Automation (tema aksi iklim). Prototipe ini menunjukkan seperti apa lapisan peringatan dini AI + IoT di samping level status PVMBG. Ini demonstrasi, bukan layanan peringatan: untuk informasi resmi, ikuti PVMBG, MAGMA Indonesia, dan BMKG.",
+    "realTitle": "Apa yang nyata dan apa yang simulasi",
+    "realNote": "Setiap layar menandai bagian simulasi. Tabel ini merangkum semuanya di satu tempat.",
+    "colItem": "Bagian",
+    "colStatus": "Status",
+    "colNote": "Catatan",
+    "status": {
+      "real": "nyata",
+      "retimed": "nyata, dijadwalkan ulang",
+      "sim": "simulasi",
+      "illus": "ilustratif"
+    },
+    "rows": {
+      "model": [
+        "Model AI dan semua angka di Lab Model",
+        "Kami latih dengan dataset Kaggle INGV; dinilai pada 887 rekaman yang tidak pernah dilihatnya."
+      ],
+      "seismic": [
+        "Sinyal seismik di Simulator",
+        "Rekaman nyata INGV dari Italia, ditempatkan di kalender Indonesia berdasarkan waktu menuju erupsi."
+      ],
+      "events": [
+        "Tanggal, level status, radius bahaya",
+        "Dari berita dan laporan instansi; setiap kejadian menautkan sumbernya."
+      ],
+      "leadtime": [
+        "Berapa hari AI memperingatkan lebih awal",
+        "Berasal dari penjadwalan ulang, jadi hanya ilustrasi; bukan waktu peringatan yang terukur."
+      ],
+      "deformation": [
+        "Deformasi puncak Merapi",
+        "10,5 cm dan 42 cm nyata; nilai di antaranya diinterpolasi."
+      ],
+      "plume": [
+        "Tinggi kolom abu, Krakatau 2026",
+        "100 m pada 8 Juli nyata; sekitar 2 km saat erupsi September adalah simulasi."
+      ],
+      "wind": [
+        "Arah angin dan sebaran abu",
+        "Diatur dengan slider; bentuk sebaran adalah model sederhana."
+      ],
+      "sealevel": [
+        "Muka laut dan sirene, Krakatau 2018",
+        "Simulasi. Waktu longsoran, deteksi BMKG, dan tibanya gelombang nyata."
+      ],
+      "health": [
+        "Jaringan sensor dan demo kesehatan sensor",
+        "Simulasi; posisi node ilustratif. Terinspirasi kerusakan sensor nyata pada September 2026."
+      ],
+      "drum": [
+        "Seismograf bergulir",
+        "Jejak sintetis yang ukurannya mengikuti RSAM nyata."
+      ]
+    },
+    "limitsTitle": "Keterbatasan",
+    "limits": {
+      "1": "Model belajar dari satu jaringan gunung api di Italia. Gunung api Indonesia berperilaku berbeda, sehingga sistem nyata harus dilatih ulang dengan data stasiun PVMBG dan diuji langsung selama berbulan-bulan sebelum diandalkan.",
+      "2": "Kaggle tidak menyebut satuan waktu menuju erupsi, sehingga jendela peringatan tidak bisa dinyatakan dalam jam dengan pasti.",
+      "3": "Rekaman dari erupsi yang sama mungkin ada di data latih dan data uji, sehingga skor mungkin terlalu optimis.",
+      "4": "Data seismik saja tidak bisa meramalkan longsoran lereng mendadak seperti 2018. Karena itu rancangan ini menambahkan sensor muka laut.",
+      "5": "Keluarannya berupa peluang, bukan ya/tidak. Menangkap lebih banyak erupsi selalu berarti lebih banyak alarm palsu.",
+      "6": "Dua detail 2026 kurang pasti: jam kenaikan level 3 Juli tidak diketahui, dan penurunan 21 September berasal dari ringkasan pencarian yang tidak bisa kami buka langsung. Sumber juga berbeda soal waktu longsoran 2018 (21.03 atau 21.38)."
+    },
+    "futureTitle": "Jika dibangun sungguhan",
+    "future": "Penerapan nyata akan dilatih dengan data stasiun PVMBG dan laporan MAGMA Indonesia, menjalankan model di server PVMBG, serta terhubung ke jaringan tsunami BMKG dan peringatan abu AirNav. Level status tetap keputusan manusia.",
+    "sourcesTitle": "Sumber",
+    "groups": {
+      "data": "Data dan model",
+      "k2026": "Anak Krakatau 2026",
+      "k2018": "Anak Krakatau 2018",
+      "merapi": "Merapi 2010",
+      "research": "Riset dan konteks",
+      "software": "Perangkat lunak dan peta"
+    },
+    "teamTitle": "Tim",
+    "teamEmpty": "Nama anggota tim akan ditambahkan.",
+    "course": "Intelligent Automation · tema aksi iklim"
+  },
+  "tour": {
+    "start": "Tur terpandu",
+    "startLong": "Tonton tur 90 detik",
+    "step": "Langkah {{n}} dari {{total}}",
+    "prev": "Kembali",
+    "next": "Lanjut",
+    "pause": "Jeda",
+    "resume": "Lanjutkan",
+    "exit": "Keluar tur",
+    "restart": "Ulangi",
+    "finished": "Tur selesai",
+    "keys": "Spasi: jeda · ←/→: kembali/lanjut · Esc: keluar",
+    "steps": {
+      "home": "September 2026: erupsi Anak Krakatau selama 25 jam melumpuhkan penerbangan di Indonesia bagian barat. GunungAI mengubah sinyal seismik menjadi peluang erupsi dan menunjukkan artinya bagi setiap kelompok yang berisiko.",
+      "june": "Juni 2026, skenario Krakatau. Setiap jam, model AI menilai satu rekaman seismik nyata, langsung di browser. Peluangnya rendah, di bawah batas peringatan 20%. Level resminya Waspada.",
+      "siaga": "3 Juli: PVMBG menaikkan level ke Siaga dengan zona bahaya 5 km. AI seismik masih tenang: petugas melihat tanda yang tidak ditangkap model ini. AI adalah pendapat kedua, bukan pengganti.",
+      "warning": "19 Agustus: rata-rata 12 jam melewati batas peringatan dan bertahan, 17 hari sebelum erupsi. Petugas jaga menerima saran AI; publik tetap hanya menerima pesan resmi.",
+      "eruption": "4 September, 23.07: erupsi menerus dimulai. Replay berhenti di setiap kejadian penting beserta sumbernya.",
+      "ash": "Tampilan Penerbangan. Kolom abu (simulasi, dengan slider angin) bergerak ke arah Jakarta dan Soekarno-Hatta ditandai berada di dalamnya. Kenyataannya, 1.558 penerbangan tertunda atau dibatalkan.",
+      "collapse": "22 Desember 2018: longsoran lereng. AI seismik tetap di beberapa persen; ia tidak bisa melihatnya. Sensor muka laut di dekat gunung membunyikan sirene pesisir dalam hitungan menit.",
+      "merapi": "Merapi 2010, tampilan Warga. Peringatan AI datang sekitar 5 hari sebelum Siaga resmi (ilustrasi, karena rekaman dijadwalkan ulang). Zona evakuasi diperluas dari 10 ke 15 lalu 20 km.",
+      "lab": "Lab Model. Diuji pada 887 rekaman yang tidak pernah dilihatnya, model menangkap 172 dari 178 rekaman menjelang erupsi pada batas 20%, dengan tingkat alarm palsu 11%. Geser batasnya untuk melihat untung-ruginya.",
+      "system": "Sistem. Sensor lapangan mengirim data melalui gateway yang tangguh ke model, dan petugas PVMBG mengonfirmasi setiap peringatan. Hanya jalur tsunami yang membunyikan sirene secara otomatis.",
+      "end": "GunungAI: pendukung keputusan di samping level status PVMBG, bukan pengganti. Terima kasih!"
+    }
+  }
+}
