@@ -67,6 +67,7 @@ SRC = {
     "usgs_merapi": "https://www.usgs.gov/center-news/thousands-saved-accurate-eruption-forecasts-mount-merapi-indonesia",
     "hvo_merapi": "https://usgs.gov/observatories/hvo/news/volcano-watch-thousands-saved-accurate-eruption-forecasts-mount-merapi",
     "ugm_merapi": "https://ugm.ac.id/?p=37488",
+    "gulfnews": "https://gulfnews.com/world/asia/list-of-8-airports-shut-international-flights-hit-by-anak-krakatau-eruption-1500-flights-grounded-170k-passengers-stranded-1.500665370",
 }
 
 
@@ -271,14 +272,22 @@ def deformation_stream(hours):
 
 
 def plume_stream(hours, rng):
-    """Krakatau 2026 only, simulated except the real 100 m plume on 8 Jul:
-    no plume most of the time, ~2 km during the 4-6 Sep continuous eruption."""
+    """Krakatau 2026 only. Real: the 100 m plume on 8 Jul, and a peak of about
+    15 km (50,000 ft) during the 4-6 Sep eruption (Gulf News/AFP). Simulated:
+    the hour-by-hour shape of the 4-6 Sep plume - it rises after the 23:07
+    onset, stays around 13-15 km through 5 Sep, and falls back before the
+    eruption is declared over at 00:04 on 6 Sep."""
+    start = wib("2026-09-04 23:00")
+    # Envelope: (hours after 4 Sep 23:00, plume height in m), linear in between.
+    env_h, env_m = [0, 6, 19, 24], [3500, 14000, 13500, 3000]
     out = []
     for t in hours:
         if wib("2026-07-08 00:00") <= t < wib("2026-07-08 03:00"):
             out.append(100)
-        elif wib("2026-09-04 23:00") <= t < wib("2026-09-06 00:00"):
-            out.append(int(rng.normal(2000, 300)))
+        elif start <= t < wib("2026-09-06 00:00"):
+            h = (t - start).total_seconds() / 3600
+            m = np.interp(h, env_h, env_m) * (1 + rng.normal(0, 0.06))
+            out.append(int(round(min(m, 15500) / 100) * 100))
         else:
             out.append(0)
     return out
@@ -400,9 +409,11 @@ def main():
             out["data_used"]["simulated"] += ["Deformation between the two real values"]
         if sc["id"] == "krakatau-2026":
             out["streams"]["plume_height_m"] = {
-                "values": plume_stream(hours, rng), "real": "partly",
-                "note": "The 100 m plume on 8 Jul is real; the ~2 km plume during 4-6 Sep is simulated"}
-            out["data_used"]["simulated"] += ["Plume height during the 4-6 Sep eruption",
+                "values": plume_stream(hours, rng), "real": "partly", "source": SRC["gulfnews"],
+                "note": "The 100 m plume on 8 Jul is real. Peak height ~15 km is reported (Gulf News/AFP); "
+                        "the hour-by-hour shape is simulated"}
+            out["data_used"]["real"] += ["Plume peak of about 15 km on 4-6 Sep (Gulf News/AFP)"]
+            out["data_used"]["simulated"] += ["Hour-by-hour plume height during the 4-6 Sep eruption",
                                               "Wind direction (slider in the app)"]
 
         path = OUT_DIR / f"{sc['id']}.json"

@@ -21,6 +21,7 @@ const SOURCES: Record<string, [string, string][]> = {
     ["Metro TV: raised to Level III (Siaga)", "https://www.metrotvnews.com/read/NxGCP9y3-gunung-anak-krakatau-naik-level-iii-siaga-warga-dilarang-mendekat"],
     ["Metro TV: eruption declared over", "https://www.metrotvnews.com/read/N0BC1Lm4-anak-krakatau-eruption-declared-over"],
     ["Al Jazeera: 1,558 flights affected", "https://www.aljazeera.com/news/2026/9/6/indonesias-main-airport-suspends-flights-due-to-anak-krakatoa-eruption"],
+    ["Gulf News / AFP: ash clouds up to about 15,000 m; eight airports shut", "https://gulfnews.com/world/asia/list-of-8-airports-shut-international-flights-hit-by-anak-krakatau-eruption-1500-flights-grounded-170k-passengers-stranded-1.500665370"],
     ["ABC News / AP: passengers stranded", "https://abcnews.com/Business/wireStory/volcanic-island-indonesia-erupts-canceling-hundreds-flights-stranding-136239676"],
     ["Antara: no tsunami; BRIN sensor covered by ash", "https://en.antaranews.com/news/431272/no-tsunami-in-sunda-strait-after-anak-krakatau-eruption-brin"],
     ["Katadata: lowered to Level II (Waspada)", "https://katadata.co.id/berita/nasional/6ab1fdb45a30b/status-aktivitas-anak-krakatau-turun-dari-siaga-menjadi-waspada"],

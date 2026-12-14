@@ -68,11 +68,9 @@
     "noAlerts": "No messages yet",
     "continue": "Continue",
     "daysUnrest": "{{days}} days into the replay",
-    "gapAhead": "AI warning {{days}} days before official Siaga",
-    "gapBehind": "Official Siaga came {{days}} days before the AI warning",
     "gapLead": "AI warning {{days}} days before the eruption",
     "gapMissed": "Seismic AI gave no sustained warning",
-    "leadCaveat": "Lead time comes from re-timing the recordings, an illustration, not a measurement.",
+    "leadCaveat": "Lead time comes from re-timing real recordings onto this calendar - an illustration, not a measurement.",
     "wind": "Wind toward",
     "parity": "Browser model matches Python (max diff {{diff}})",
     "modelInput": "Model input: real INGV recordings (never seen in training), re-timed to this calendar",
@@ -98,7 +96,13 @@
     "thisHour": "this hour",
     "loudest": "loudest sensor",
     "typical": "typical sensor",
-    "normal": "normal"
+    "normal": "normal",
+    "illustration": "illustration",
+    "blips": "Brief crossings of the alert line, no sustained warning.",
+    "relative12": "relative, 12 h avg",
+    "relativeTip": "Each recording was rescaled by Kaggle, so this shows tremor relative to the recording, not absolute loudness. Bold line: 12-hour average (the same window as the probability); faint line: each hour.",
+    "plumeTip": "Peak height of about 15 km is reported (Gulf News/AFP); the hour-by-hour shape is simulated.",
+    "mapLoading": "Loading map..."
   },
   "todo": {
     "resident": {
@@ -185,7 +189,15 @@
       "4": "The share of dead sensors is not an input: it predicted the label only because station outages depended on the recording period.",
       "5": "Kaggle normalised each recording separately, so amplitude features show the shape of the signal, not its true loudness.",
       "6": "Kaggle does not state the unit of time to eruption, so the \"imminent\" window cannot be given in hours with certainty."
-    }
+    },
+    "caveatTitle": "Limits",
+    "caveats": {
+      "1": "The scores are probably optimistic: the dataset has no eruption ID, so recordings from the same eruption are in both the training and test sets.",
+      "2": "One volcano, one country (INGV, Italy). For Indonesia the model would be retrained on PVMBG data, volcano by volcano.",
+      "3": "The warning window is unknown: Kaggle does not state the unit of time to eruption.",
+      "4": "Each 10-minute recording is judged on its own, without memory of earlier hours."
+    },
+    "caveatMore": "More on the About page"
   },
   "sys": {
     "title": "System",
@@ -344,7 +356,7 @@
       ],
       "plume": [
         "Ash plume height, Krakatau 2026",
-        "100 m on 8 July is real; about 2 km during the September eruption is simulated."
+        "100 m on 8 July is real, and a peak of about 15 km in September is reported (Gulf News/AFP); the hour-by-hour shape is simulated."
       ],
       "wind": [
         "Wind direction and ash drift",
@@ -407,7 +419,7 @@
       "eruption": "4 September, 23:07: continuous eruption begins. The replay pauses on every key event with its source.",
       "ash": "Aviation view. The ash plume (simulated, with a wind slider) drifts toward Jakarta and Soekarno-Hatta is flagged inside it. In reality 1,558 flights were delayed or cancelled.",
       "collapse": "22 December 2018: the flank collapse. The seismic AI stays at a few percent; it cannot see this coming. A sea-level sensor next to the volcano sounds the coastal siren within minutes.",
-      "merapi": "Merapi 2010, Resident view. The AI warning came about 5 days before the official Siaga (an illustration, because the recordings are re-timed). The evacuation zone widened from 10 to 15 to 20 km.",
+      "merapi": "Merapi 2010, Resident view. In this replay the AI warning comes about 10 days before the eruption (an illustration: the recordings are re-timed, so this is not a measured lead time). The evacuation zone widened from 10 to 15 to 20 km.",
       "lab": "Model Lab. Tested on 887 recordings it never saw, the model catches 172 of 178 imminent ones at the 20% line, with an 11% false-alarm rate. Move the line to see the trade-off.",
       "system": "System. Field sensors send data through a resilient gateway to the model, and a PVMBG officer confirms every warning. Only the tsunami path sounds the sirens automatically.",
       "end": "GunungAI: decision support next to PVMBG's alert levels, not a replacement. Thank you!"

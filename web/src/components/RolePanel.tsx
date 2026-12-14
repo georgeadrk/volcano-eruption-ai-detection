@@ -4,12 +4,12 @@ import { useTranslation } from "react-i18next";
 import { Siren, PlaneTakeoff, ShieldCheck } from "lucide-react";
 import { usePlayer } from "../lib/player";
 import { hourOf } from "../lib/scenario";
-import { AIRPORTS, inPlume, PLUME_KM_PER_KM_HEIGHT } from "../lib/geo";
+import { AIRPORTS, inPlume, plumeLengthKm } from "../lib/geo";
 import { COLORS } from "../lib/levels";
 import LevelBadge from "./LevelBadge";
 
 export default function RolePanel() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const sc = usePlayer((s) => s.scenario)!;
   const role = usePlayer((s) => s.role);
   const hour = usePlayer((s) => s.hour);
@@ -72,14 +72,14 @@ export default function RolePanel() {
 
   // aviation
   const plume = sc.streams.plume_height_m?.values[h] ?? 0;
-  const lengthKm = ((plume ?? 0) / 1000) * PLUME_KM_PER_KM_HEIGHT;
+  const lengthKm = plumeLengthKm(plume);
   const hit = AIRPORTS.filter((a) => inPlume(sc.volcano, a, wind, lengthKm));
   return (
     <div className="panel p-3 space-y-2">
       <div className="label">{t("sim.roles.aviation")}</div>
       {!sc.streams.plume_height_m ? <p className="text-sm text-ink-3">{t("sim.noData")}</p> : (
         <>
-          <p className="text-base">{plume ? t("todo.aviationAsh", { m: plume }) : t("todo.aviationCalm")}</p>
+          <p className="text-base">{plume ? t("todo.aviationAsh", { m: plume.toLocaleString(i18n.language === "id" ? "id-ID" : "en-US") }) : t("todo.aviationCalm")}</p>
           <div className="label flex items-center gap-1"><PlaneTakeoff size={14} aria-hidden /> {t("sim.airportsAffected")}</div>
           <ul className="text-sm">
             {AIRPORTS.map((a) => {

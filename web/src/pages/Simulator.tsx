@@ -2,11 +2,11 @@
 //   top     scenario, role, speed, play/pause, current time
 //   left    map (~60%)            right   gauge + level, why panel, live signals
 //   bottom  timeline lanes + scrubber, alert feed, role panel
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Pause, Play, RotateCcw } from "lucide-react";
-import { SPEEDS, startClock, usePlayer, type Role, type Speed } from "../lib/player";
+import { SPEEDS, startClock, usePlayer, WARNING_HOURS, type Role, type Speed } from "../lib/player";
 import { formatHour, lerpAt, SCENARIO_IDS, type ScenarioId } from "../lib/scenario";
 import { COLORS } from "../lib/levels";
 import Gauge from "../components/Gauge";
@@ -83,7 +83,9 @@ function RightColumn() {
   const smooth = usePlayer((s) => s.smooth)!;
   const hour = usePlayer((s) => s.hour);
   const h = Math.floor(hour);
-  const col = (name: string) => sc.features.map((r) => r[sc.feature_order.indexOf(name)]);
+  // Built once per scenario (not every frame), so the charts can memoise their smoothing.
+  const [rsam, dsar] = useMemo(() => ["rsam_max", "dsar_max"].map((name) =>
+    sc.features.map((r) => r[sc.feature_order.indexOf(name)])), [sc]);
   const p = lerpAt(smooth, hour) ?? 0;
   const warning = smooth[h] >= sc.threshold;
   const extra = sc.streams.deformation_cm
@@ -111,10 +113,13 @@ function RightColumn() {
       <div className="panel p-3"><WhyPanel /></div>
       <div className="panel p-3">
         <div className="label">{t("sim.signals")}</div>
-        <SignalChart label={`RSAM · ${t("sim.loudest")}`} values={col("rsam_max")} hour={hour} unit="" />
-        <SignalChart label={`DSAR · ${t("sim.loudest")}`} values={col("dsar_max")} hour={hour} unit="" digits={2} />
+        <SignalChart label={`RSAM (${t("sim.relative12")}) · ${t("sim.loudest")}`} values={rsam} hour={hour} unit=""
+          smoothHours={WARNING_HOURS} tip={t("sim.relativeTip")} />
+        <SignalChart label={`DSAR (${t("sim.relative12")}) · ${t("sim.loudest")}`} values={dsar} hour={hour} unit="" digits={2}
+          smoothHours={WARNING_HOURS} tip={t("sim.relativeTip")} />
         {extra && <SignalChart label={extra.label} values={extra.s.values} hour={hour} unit={extra.unit}
-          digits={extra.digits} color={COLORS.sim} simulated={extra.s.real === true ? false : extra.s.real === "partly" ? "partly" : true} />}
+          digits={extra.digits} color={COLORS.sim} simulated={extra.s.real === true ? false : extra.s.real === "partly" ? "partly" : true}
+          tip={sc.streams.plume_height_m ? t("sim.plumeTip") : undefined} />}
         <div className="mt-2"><SeismoDrum /></div>
       </div>
     </div>

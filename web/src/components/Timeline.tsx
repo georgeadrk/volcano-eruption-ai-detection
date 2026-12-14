@@ -1,7 +1,9 @@
 // Timeline - the whole scenario at a glance: the model's (12 h averaged)
 // probability, then two lanes on the same time axis - when the AI would warn
-// and the official PVMBG level - plus the scrubber. The gap between the lanes
-// is the headline number.
+// and the official PVMBG level - plus the scrubber. The headline is the AI's
+// lead time before the eruption, labelled as an illustration: it follows from
+// re-timing the recordings (ml/build_scenarios.py), so it is not a measurement,
+// and we do not compare it with the official level.
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { usePlayer } from "../lib/player";
@@ -33,33 +35,36 @@ export default function Timeline() {
   const x = (h: number) => (h / (n - 1)) * W;
 
   // Static drawings: computed once per scenario, not on every frame.
-  const { path, aiRuns, levelRuns, ticks, headline } = useMemo(() => {
+  const { path, aiRuns, levelRuns, ticks, lead, blips } = useMemo(() => {
     const step = Math.max(1, Math.floor(n / W));
     let d = "";
     for (let i = 0; i < n; i += step) d += `${i ? "L" : "M"}${x(i).toFixed(1)},${(60 - smooth[i] * 56).toFixed(1)}`;
     const warning = Array.from(smooth, (p) => p >= sc.threshold);
     const ticks = sc.events.filter((e) => e.pause).map((e) => ({ h: hourOf(sc, e.time), real: e.real }));
 
-    // Headline: first sustained AI warning vs official Siaga and the onset.
+    // Headline: first sustained AI warning before the onset (illustration only).
     const s = sc.summary;
-    const days = (a: string, b: string) => Math.round(Math.abs(hourOf(sc, a) - hourOf(sc, b)) / 24);
-    let headline: string;
-    if (!s.first_sustained_warning) headline = t("sim.gapMissed");
-    else if (s.first_official_siaga_or_higher && s.hours_ai_ahead_of_official_siaga! > 0)
-      headline = t("sim.gapAhead", { days: days(s.first_sustained_warning, s.first_official_siaga_or_higher) });
-    else if (s.first_official_siaga_or_higher)
-      headline = t("sim.gapBehind", { days: days(s.first_sustained_warning, s.first_official_siaga_or_higher) })
-        + " · " + t("sim.gapLead", { days: days(s.first_sustained_warning, sc.onset) });
-    else headline = t("sim.gapLead", { days: days(s.first_sustained_warning, sc.onset) });
-    return { path: d, aiRuns: runs(warning), levelRuns: runs(sc.official_level), ticks, headline };
+    const onsetH = hourOf(sc, sc.onset);
+    const lead = s.hours_warning_before_onset != null ? Math.round(s.hours_warning_before_onset / 24) : null;
+    // Short crossings of the alert line before the onset that never became a sustained warning.
+    const blips = lead == null && warning.some((w, i) => w && i < onsetH);
+    return { path: d, aiRuns: runs(warning), levelRuns: runs(sc.official_level), ticks, lead, blips };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sc, smooth, t]);
+  }, [sc, smooth]);
 
   return (
     <div className="panel p-3">
-      <div className="flex items-baseline justify-between gap-4 mb-1">
+      <div className="flex items-start justify-between gap-4 mb-1">
         <span className="label">{t("sim.timeline")}</span>
-        <span className="text-sm font-semibold text-ai text-right">{headline}</span>
+        <div className="text-right">
+          <div className="text-sm font-semibold text-ai">
+            {lead != null ? t("sim.gapLead", { days: lead }) : t("sim.gapMissed")}
+            {lead != null && (
+              <span className="sim-tag ml-2 font-normal cursor-help" title={t("sim.leadCaveat")}>{t("sim.illustration")}</span>
+            )}
+          </div>
+          <div className="text-xs text-ink-2 mt-0.5">{lead != null ? t("sim.leadCaveat") : blips ? t("sim.blips") : null}</div>
+        </div>
       </div>
       <svg viewBox={`0 0 ${W} 100`} preserveAspectRatio="none" className="w-full h-24 block"
         role="img" aria-label="Probability over the whole scenario with AI warning and official level lanes">
@@ -95,7 +100,6 @@ export default function Timeline() {
         onChange={(e) => setHour(+e.target.value)} className="w-full mt-2" aria-label="Scenario time" />
       <div className="flex justify-between text-[11px] text-ink-3">
         <span>{formatHour(sc, 0, i18n.language, false)}</span>
-        <span className="text-center">{t("sim.leadCaveat")}</span>
         <span>{formatHour(sc, n - 1, i18n.language, false)}</span>
       </div>
     </div>

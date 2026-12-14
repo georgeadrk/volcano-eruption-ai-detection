@@ -68,11 +68,9 @@
     "noAlerts": "Belum ada pesan",
     "continue": "Lanjutkan",
     "daysUnrest": "Hari ke-{{days}} replay",
-    "gapAhead": "Peringatan AI {{days}} hari sebelum Siaga resmi",
-    "gapBehind": "Siaga resmi {{days}} hari sebelum peringatan AI",
     "gapLead": "Peringatan AI {{days}} hari sebelum erupsi",
     "gapMissed": "AI seismik tidak memberi peringatan berkelanjutan",
-    "leadCaveat": "Waktu peringatan berasal dari penjadwalan ulang rekaman, ilustrasi, bukan pengukuran.",
+    "leadCaveat": "Waktu peringatan ini berasal dari penjadwalan ulang rekaman nyata ke kalender ini - sebuah ilustrasi, bukan hasil pengukuran.",
     "wind": "Angin ke arah",
     "parity": "Model di browser sama dengan Python (selisih maks {{diff}})",
     "modelInput": "Masukan model: rekaman nyata INGV (tidak dipakai saat pelatihan), dijadwalkan ulang ke kalender ini",
@@ -98,7 +96,13 @@
     "thisHour": "jam ini",
     "loudest": "sensor terkuat",
     "typical": "sensor tipikal",
-    "normal": "normal"
+    "normal": "normal",
+    "illustration": "ilustrasi",
+    "blips": "Sempat melewati batas peringatan sebentar, tetapi tidak ada peringatan yang bertahan.",
+    "relative12": "relatif, rata-rata 12 jam",
+    "relativeTip": "Kaggle menskalakan ulang setiap rekaman, jadi grafik ini menunjukkan getaran relatif terhadap rekamannya sendiri, bukan kekerasan sebenarnya. Garis tebal: rata-rata 12 jam (jendela yang sama dengan peluang); garis tipis: tiap jam.",
+    "plumeTip": "Tinggi puncak sekitar 15 km dilaporkan (Gulf News/AFP); bentuknya dari jam ke jam adalah simulasi.",
+    "mapLoading": "Memuat peta..."
   },
   "todo": {
     "resident": {
@@ -185,7 +189,15 @@
       "4": "Porsi sensor mati tidak dipakai sebagai masukan: ia hanya memprediksi label karena gangguan stasiun bergantung pada periode rekaman.",
       "5": "Kaggle menormalkan setiap rekaman secara terpisah, sehingga fitur amplitudo menunjukkan bentuk sinyal, bukan kekerasan sebenarnya.",
       "6": "Kaggle tidak menyebut satuan waktu menuju erupsi, sehingga jendela \"menjelang erupsi\" tidak bisa dinyatakan dalam jam dengan pasti."
-    }
+    },
+    "caveatTitle": "Batasan",
+    "caveats": {
+      "1": "Skor ini kemungkinan terlalu optimis: dataset tidak punya ID erupsi, sehingga rekaman dari erupsi yang sama ada di data latih dan data uji.",
+      "2": "Satu gunung api, satu negara (INGV, Italia). Untuk Indonesia, model perlu dilatih ulang dengan data PVMBG, satu per satu untuk setiap gunung api.",
+      "3": "Jendela peringatannya belum diketahui: Kaggle tidak menyebut satuan waktu menuju erupsi.",
+      "4": "Setiap rekaman 10 menit dinilai sendiri, tanpa ingatan tentang jam-jam sebelumnya."
+    },
+    "caveatMore": "Selengkapnya di halaman Tentang"
   },
   "sys": {
     "title": "Sistem",
@@ -344,7 +356,7 @@
       ],
       "plume": [
         "Tinggi kolom abu, Krakatau 2026",
-        "100 m pada 8 Juli nyata; sekitar 2 km saat erupsi September adalah simulasi."
+        "100 m pada 8 Juli nyata, dan puncak sekitar 15 km pada September dilaporkan (Gulf News/AFP); bentuknya dari jam ke jam adalah simulasi."
       ],
       "wind": [
         "Arah angin dan sebaran abu",
@@ -407,7 +419,7 @@
       "eruption": "4 September, 23.07: erupsi menerus dimulai. Replay berhenti di setiap kejadian penting beserta sumbernya.",
       "ash": "Tampilan Penerbangan. Kolom abu (simulasi, dengan slider angin) bergerak ke arah Jakarta dan Soekarno-Hatta ditandai berada di dalamnya. Kenyataannya, 1.558 penerbangan tertunda atau dibatalkan.",
       "collapse": "22 Desember 2018: longsoran lereng. AI seismik tetap di beberapa persen; ia tidak bisa melihatnya. Sensor muka laut di dekat gunung membunyikan sirene pesisir dalam hitungan menit.",
-      "merapi": "Merapi 2010, tampilan Warga. Peringatan AI datang sekitar 5 hari sebelum Siaga resmi (ilustrasi, karena rekaman dijadwalkan ulang). Zona evakuasi diperluas dari 10 ke 15 lalu 20 km.",
+      "merapi": "Merapi 2010, tampilan Warga. Dalam replay ini peringatan AI muncul sekitar 10 hari sebelum erupsi (ilustrasi: rekaman dijadwalkan ulang, jadi ini bukan waktu peringatan yang terukur). Zona evakuasi diperluas dari 10 ke 15 lalu 20 km.",
       "lab": "Lab Model. Diuji pada 887 rekaman yang tidak pernah dilihatnya, model menangkap 172 dari 178 rekaman menjelang erupsi pada batas 20%, dengan tingkat alarm palsu 11%. Geser batasnya untuk melihat untung-ruginya.",
       "system": "Sistem. Sensor lapangan mengirim data melalui gateway yang tangguh ke model, dan petugas PVMBG mengonfirmasi setiap peringatan. Hanya jalur tsunami yang membunyikan sirene secara otomatis.",
       "end": "GunungAI: pendukung keputusan di samping level status PVMBG, bukan pengganti. Terima kasih!"

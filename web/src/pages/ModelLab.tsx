@@ -3,6 +3,8 @@
 // how it was trained, and its honest limits.
 import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import { Info } from "lucide-react";
 import { fmt, loadMetrics, type Metrics, type ModelKey } from "../lib/metrics";
 import ThresholdExplorer from "../components/lab/ThresholdExplorer";
 import { ByDistance, Importance, Reliability } from "../components/lab/LabCharts";
@@ -51,6 +53,15 @@ export default function ModelLab() {
         <Stat value={n(used.roc_auc, 2)} label={t("lab.rocAuc")} note={t("lab.rocAucNote")} />
         <Stat value={n(used.brier, 3)} label={t("lab.brier")} note={t("lab.brierNote")} />
       </div>
+
+      {/* The main caveats, right under the big numbers (details: About page, ml/reports/RESULTS.md). */}
+      <aside className="panel p-4 border-l-4 border-l-ink-3" aria-labelledby="lab-caveats">
+        <h2 id="lab-caveats" className="font-semibold flex items-center gap-2"><Info size={16} aria-hidden /> {t("lab.caveatTitle")}</h2>
+        <ul className="mt-2 space-y-1 text-sm text-ink-2 list-disc pl-5">
+          {Object.keys(t("lab.caveats", { returnObjects: true }) as object).map((k) => <li key={k}>{t(`lab.caveats.${k}`)}</li>)}
+        </ul>
+        <Link to="/about" className="inline-block mt-2 text-sm text-ai hover:underline">{t("lab.caveatMore")} →</Link>
+      </aside>
 
       <Section title={t("lab.compareTitle")}>
         <div className="overflow-x-auto">

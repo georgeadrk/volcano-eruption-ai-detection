@@ -26,8 +26,14 @@ export function bearingDeg(a: { lat: number; lon: number }, b: { lat: number; lo
 }
 
 // Ash plume (SIMULATED): a wedge that drifts with the wind. Its length grows
-// with plume height (2 km high -> ~150 km downwind); 20 degrees each side.
+// with plume height (2 km high -> ~150 km downwind), capped at 250 km so a
+// 15 km plume reaches Jakarta and Lampung (where ash fell in Sep 2026) without
+// running far off the map; 20 degrees each side.
 export const PLUME_KM_PER_KM_HEIGHT = 75;
+export const PLUME_MAX_KM = 250;
+export function plumeLengthKm(heightM: number | null) {
+  return Math.min(PLUME_MAX_KM, ((heightM ?? 0) / 1000) * PLUME_KM_PER_KM_HEIGHT);
+}
 export const PLUME_HALF_ANGLE = 20;
 
 export function plumeWedge(v: { lat: number; lon: number }, toward: number, lengthKm: number): LonLat[] {
