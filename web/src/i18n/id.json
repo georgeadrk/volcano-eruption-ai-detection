@@ -19,7 +19,7 @@
     "stat1": "penerbangan tertunda atau dibatalkan",
     "stat2": "penumpang telantar",
     "stat3": "jam erupsi terus-menerus",
-    "pitch": "GunungAI mengubah sinyal seismik menjadi peluang erupsi, lalu menunjukkan artinya bagi warga, masyarakat pesisir, maskapai, dan petugas jaga PVMBG.",
+    "pitch": "GaiaAI mengubah sinyal seismik menjadi peluang erupsi, lalu menunjukkan artinya bagi warga, masyarakat pesisir, maskapai, dan petugas jaga PVMBG.",
     "start": "Mulai simulasi",
     "scenarios": "Tiga skenario, tiga bahaya",
     "card": {
@@ -201,7 +201,7 @@
   },
   "sys": {
     "title": "Sistem",
-    "intro": "Bagaimana GunungAI terhubung ke lapangan: sensor mengirim data melalui gateway yang tangguh ke satu model prakiraan, dan petugas PVMBG mengonfirmasi setiap peringatan. Satu-satunya pengecualian adalah jalur tsunami, yang membunyikan sirene pesisir secara otomatis. Prototipe ini menyimulasikan rantai tersebut; tidak ada perangkat keras yang dibuat.",
+    "intro": "Bagaimana GaiaAI terhubung ke lapangan: sensor mengirim data melalui gateway yang tangguh ke satu model prakiraan, dan petugas PVMBG mengonfirmasi setiap peringatan. Satu-satunya pengecualian adalah jalur tsunami, yang membunyikan sirene pesisir secara otomatis. Prototipe ini menyimulasikan rantai tersebut; tidak ada perangkat keras yang dibuat.",
     "archTitle": "Arsitektur: dari sensor ke peringatan",
     "archHint": "Klik kotak mana pun untuk detail.",
     "cols": {
@@ -253,7 +253,7 @@
         "detail": "Mengumpulkan data dari node di pulau dan pesisir. Jika satu jalur gagal, data pindah ke jalur berikutnya; gateway kedua di seberang selat mengambil alih jika yang pertama hilang."
       },
       "model": {
-        "title": "Model GunungAI",
+        "title": "Model GaiaAI",
         "short": "peluang erupsi per jendela data",
         "detail": "Model LightGBM yang sudah dikalibrasi. Di sini model berjalan di browser Anda dengan rekaman nyata; dalam penerapan nyata model berjalan di server PVMBG."
       },
@@ -320,8 +320,8 @@
     "lesson": "Bedanya: sensor gagal secara terang-terangan, dengan alasan dan cadangan yang sudah siap, bukan diam begitu saja."
   },
   "about": {
-    "title": "Tentang GunungAI",
-    "intro": "GunungAI adalah prototipe mahasiswa untuk mata kuliah Intelligent Automation (tema aksi iklim). Prototipe ini menunjukkan seperti apa lapisan peringatan dini AI + IoT di samping level status PVMBG. Ini demonstrasi, bukan layanan peringatan: untuk informasi resmi, ikuti PVMBG, MAGMA Indonesia, dan BMKG.",
+    "title": "Tentang GaiaAI",
+    "intro": "GaiaAI adalah prototipe mahasiswa untuk mata kuliah Intelligent Automation (tema aksi iklim). Prototipe ini menunjukkan seperti apa lapisan peringatan dini AI + IoT di samping level status PVMBG. Ini demonstrasi, bukan layanan peringatan: untuk informasi resmi, ikuti PVMBG, MAGMA Indonesia, dan BMKG.",
     "realTitle": "Apa yang nyata dan apa yang simulasi",
     "realNote": "Setiap layar menandai bagian simulasi. Tabel ini merangkum semuanya di satu tempat.",
     "colItem": "Bagian",
@@ -412,7 +412,7 @@
     "finished": "Tur selesai",
     "keys": "Spasi: jeda · ←/→: kembali/lanjut · Esc: keluar",
     "steps": {
-      "home": "September 2026: erupsi Anak Krakatau selama 25 jam melumpuhkan penerbangan di Indonesia bagian barat. GunungAI mengubah sinyal seismik menjadi peluang erupsi dan menunjukkan artinya bagi setiap kelompok yang berisiko.",
+      "home": "September 2026: erupsi Anak Krakatau selama 25 jam melumpuhkan penerbangan di Indonesia bagian barat. GaiaAI mengubah sinyal seismik menjadi peluang erupsi dan menunjukkan artinya bagi setiap kelompok yang berisiko.",
       "june": "Juni 2026, skenario Krakatau. Setiap jam, model AI menilai satu rekaman seismik nyata, langsung di browser. Peluangnya rendah, di bawah batas peringatan 20%. Level resminya Waspada.",
       "siaga": "3 Juli: PVMBG menaikkan level ke Siaga dengan zona bahaya 5 km. AI seismik masih tenang: petugas melihat tanda yang tidak ditangkap model ini. AI adalah pendapat kedua, bukan pengganti.",
       "warning": "19 Agustus: rata-rata 12 jam melewati batas peringatan dan bertahan, 17 hari sebelum erupsi. Petugas jaga menerima saran AI; publik tetap hanya menerima pesan resmi.",
@@ -422,7 +422,7 @@
       "merapi": "Merapi 2010, tampilan Warga. Dalam replay ini peringatan AI muncul sekitar 10 hari sebelum erupsi (ilustrasi: rekaman dijadwalkan ulang, jadi ini bukan waktu peringatan yang terukur). Zona evakuasi diperluas dari 10 ke 15 lalu 20 km.",
       "lab": "Lab Model. Diuji pada 887 rekaman yang tidak pernah dilihatnya, model menangkap 172 dari 178 rekaman menjelang erupsi pada batas 20%, dengan tingkat alarm palsu 11%. Geser batasnya untuk melihat untung-ruginya.",
       "system": "Sistem. Sensor lapangan mengirim data melalui gateway yang tangguh ke model, dan petugas PVMBG mengonfirmasi setiap peringatan. Hanya jalur tsunami yang membunyikan sirene secara otomatis.",
-      "end": "GunungAI: pendukung keputusan di samping level status PVMBG, bukan pengganti. Terima kasih!"
+      "end": "GaiaAI: pendukung keputusan di samping level status PVMBG, bukan pengganti. Terima kasih!"
     }
   }
 }

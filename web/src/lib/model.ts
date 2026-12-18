@@ -1,4 +1,4 @@
-// model.ts - runs the trained GunungAI model (model.onnx) in the browser.
+// model.ts - runs the trained GaiaAI model (model.onnx) in the browser.
 //
 // The model is the calibrated LightGBM from ml/train.py, exported by
 // ml/export_onnx.py. Input: one row of 18 seismic features per recording

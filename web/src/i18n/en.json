@@ -19,7 +19,7 @@
     "stat1": "flights delayed or cancelled",
     "stat2": "passengers stranded",
     "stat3": "hours of continuous eruption",
-    "pitch": "GunungAI turns seismic signals into an eruption probability, then shows what it means for residents, coastal communities, airlines and the PVMBG duty officer.",
+    "pitch": "GaiaAI turns seismic signals into an eruption probability, then shows what it means for residents, coastal communities, airlines and the PVMBG duty officer.",
     "start": "Start simulation",
     "scenarios": "Three scenarios, three hazards",
     "card": {
@@ -201,7 +201,7 @@
   },
   "sys": {
     "title": "System",
-    "intro": "How GunungAI would connect to the field: sensors send readings through a resilient gateway to one forecasting model, and a PVMBG officer confirms every warning. The one exception is the tsunami path, which sounds the coastal sirens automatically. The prototype simulates this chain; no hardware is built.",
+    "intro": "How GaiaAI would connect to the field: sensors send readings through a resilient gateway to one forecasting model, and a PVMBG officer confirms every warning. The one exception is the tsunami path, which sounds the coastal sirens automatically. The prototype simulates this chain; no hardware is built.",
     "archTitle": "Architecture: sensors to warnings",
     "archHint": "Click any box for details.",
     "cols": {
@@ -253,7 +253,7 @@
         "detail": "Collects data from the island and coastal nodes. If one link fails, data moves to the next; a second gateway across the strait takes over if the first is lost."
       },
       "model": {
-        "title": "GunungAI model",
+        "title": "GaiaAI model",
         "short": "eruption probability per window",
         "detail": "The calibrated LightGBM model. Here it runs in your browser on real recordings; in a deployment it would run on a PVMBG server."
       },
@@ -320,8 +320,8 @@
     "lesson": "The difference: the gauge fails loudly, with a reason and a backup already in place, instead of going silent."
   },
   "about": {
-    "title": "About GunungAI",
-    "intro": "GunungAI is a student prototype for the Intelligent Automation course (climate action theme). It shows what an AI + IoT early-warning layer next to PVMBG's alert levels could look like. It is a demonstration, not a warning service: for real information, follow PVMBG, MAGMA Indonesia and BMKG.",
+    "title": "About GaiaAI",
+    "intro": "GaiaAI is a student prototype for the Intelligent Automation course (climate action theme). It shows what an AI + IoT early-warning layer next to PVMBG's alert levels could look like. It is a demonstration, not a warning service: for real information, follow PVMBG, MAGMA Indonesia and BMKG.",
     "realTitle": "What is real and what is simulated",
     "realNote": "Every screen labels simulated parts. This table lists them all in one place.",
     "colItem": "Item",
@@ -412,7 +412,7 @@
     "finished": "Tour finished",
     "keys": "Space: pause · ←/→: back/next · Esc: exit",
     "steps": {
-      "home": "September 2026: a 25-hour eruption of Anak Krakatau grounded western Indonesia's flights. GunungAI turns seismic signals into an eruption probability and shows what it means for each group at risk.",
+      "home": "September 2026: a 25-hour eruption of Anak Krakatau grounded western Indonesia's flights. GaiaAI turns seismic signals into an eruption probability and shows what it means for each group at risk.",
       "june": "June 2026, Krakatau scenario. Every hour, the AI model scores a real seismic recording, right here in the browser. The probability is low and below the 20% alert line. The official level is Waspada.",
       "siaga": "3 July: PVMBG raises the level to Siaga with a 5 km exclusion zone. The seismic AI is still quiet: the officials saw signs this model did not. The AI is a second opinion, not a replacement.",
       "warning": "19 August: the 12-hour average crosses the alert line and stays there, 17 days before the eruption. The duty officer gets an AI advisory; the public still receives only official messages.",
@@ -422,7 +422,7 @@
       "merapi": "Merapi 2010, Resident view. In this replay the AI warning comes about 10 days before the eruption (an illustration: the recordings are re-timed, so this is not a measured lead time). The evacuation zone widened from 10 to 15 to 20 km.",
       "lab": "Model Lab. Tested on 887 recordings it never saw, the model catches 172 of 178 imminent ones at the 20% line, with an 11% false-alarm rate. Move the line to see the trade-off.",
       "system": "System. Field sensors send data through a resilient gateway to the model, and a PVMBG officer confirms every warning. Only the tsunami path sounds the sirens automatically.",
-      "end": "GunungAI: decision support next to PVMBG's alert levels, not a replacement. Thank you!"
+      "end": "GaiaAI: decision support next to PVMBG's alert levels, not a replacement. Thank you!"
     }
   }
 }

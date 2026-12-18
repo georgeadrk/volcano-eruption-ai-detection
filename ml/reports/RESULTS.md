@@ -1,4 +1,4 @@
-# GunungAI - Phase 1 results (ML model)
+# GaiaAI - Phase 1 results (ML model)
 
 10 Dec 2026. All numbers come from `metrics.json` in this folder; charts are the PNGs beside it.
 

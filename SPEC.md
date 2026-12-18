@@ -1,4 +1,4 @@
-# GunungAI — Volcano Eruption Early-Warning Prototype Spec
+# GaiaAI — Volcano Eruption Early-Warning Prototype Spec
 
 Dec 9, 2026 · @George Adriel Kurniawan
 
@@ -12,7 +12,7 @@ We are building a web prototype of an AI + IoT early-warning system for Indonesi
 - **Model:** a gradient-boosted classifier trained on real volcano seismic data, exported to ONNX, run client-side with onnxruntime-web
 - **Hosting:** static site, GitHub Pages
 - **Positioning:** a decision-support layer next to PVMBG's alert levels, not a replacement for them
-- **Working name:** GunungAI (placeholder)
+- **Working name:** GaiaAI (placeholder)
 
 ## Problem and context
 
@@ -48,7 +48,7 @@ The system cannot stop an eruption. It aims to stop an eruption from turning int
 
 ## Use case and positioning
 
-GunungAI is a proof of concept for a layer PVMBG does not yet run in public: a continuously updated eruption probability with its reasons, connected to hazard-specific warnings for aviation, coastal communities and residents. It supports the duty officer's decision and leaves the official alert level to PVMBG.
+GaiaAI is a proof of concept for a layer PVMBG does not yet run in public: a continuously updated eruption probability with its reasons, connected to hazard-specific warnings for aviation, coastal communities and residents. It supports the duty officer's decision and leaves the official alert level to PVMBG.
 
 ### What already exists
 
@@ -68,7 +68,7 @@ They are building the pieces, as the research above shows. Four things slow an o
 
 ### What is different about this prototype
 
-|  | Current public system | GunungAI prototype |
+|  | Current public system | GaiaAI prototype |
 | --- | --- | --- |
 | Output | Alert level + daily reports | Hourly probability for the next 24–72 h, plus the level |
 | Update speed | Set by expert review | Recomputed on every new data window |
@@ -189,7 +189,7 @@ These are the same features the PVMBG/ITB Random Forest study used, so the expla
 
 Field sensors send readings through a resilient gateway to one forecasting model, and a PVMBG officer confirms the warnings. The one exception is the tsunami path, which fires the coastal sirens automatically.
 
-&#91;embedded content: GunungAI system architecture · sensors to warnings\]
+&#91;embedded content: GaiaAI system architecture · sensors to warnings\]
 
 A volcanic tsunami can reach the coast within minutes, so a sea-level spike skips the human step. Each node reports its own health, so an ash-covered solar panel, as happened to BRIN's gauge in September 2026, shows up as a failing node instead of going silent. The prototype simulates this whole chain; no hardware is built.
 
@@ -292,7 +292,7 @@ The group splits naturally: one person on slides and the report (problem, framin
 Start Claude Code in an empty folder, export this doc as Markdown into it as `SPEC.md`, then paste the prompt below. It builds the ML half first and stops at the model checkpoint.
 
 ```
-Read SPEC.md fully. It is the spec for GunungAI, a volcano eruption early-warning prototype for a university Intelligent Automation project.
+Read SPEC.md fully. It is the spec for GaiaAI, a volcano eruption early-warning prototype for a university Intelligent Automation project.
 
 Phase 1 only (ML), in ml/:
 1. Set up a Python venv and requirements.txt (numpy, scipy, pandas, lightgbm, scikit-learn, onnxmltools, onnxruntime, matplotlib, tqdm).

@@ -21,7 +21,7 @@ function Nav() {
   return (
     <header className="flex flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2 md:py-0 md:h-12 border-b border-line bg-panel">
       <NavLink to="/" className="flex items-center gap-2 font-semibold md:mr-4">
-        <Mountain size={18} className="text-ai" aria-hidden /> GunungAI
+        <Mountain size={18} className="text-ai" aria-hidden /> GaiaAI
       </NavLink>
       <nav className="order-last md:order-none w-full md:w-auto flex gap-1 overflow-x-auto -mx-1 px-1">
         <NavLink to="/simulator" className={link}>{t("nav.simulator")}</NavLink>

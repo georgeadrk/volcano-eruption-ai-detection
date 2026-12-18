@@ -1,4 +1,4 @@
-# GunungAI
+# GaiaAI
 
 A student prototype of an AI + IoT early-warning layer for Indonesian volcanoes,
 made for the Intelligent Automation course (climate action theme). A machine-learning

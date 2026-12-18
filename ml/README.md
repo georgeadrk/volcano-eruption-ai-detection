@@ -1,4 +1,4 @@
-# GunungAI - Phase 1 (ML)
+# GaiaAI - Phase 1 (ML)
 
 Trains the eruption-imminent classifier on the Kaggle INGV data and exports it
 for the browser. Run from this `ml/` folder, in order:
